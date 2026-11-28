@@ -1,5 +1,13 @@
 /* eslint-disable sort-keys */
-import { definedTypeNode, numberTypeNode, structFieldTypeNode, structTypeNode, tupleTypeNode } from '@codama/nodes';
+import {
+    arrayTypeNode,
+    definedTypeNode,
+    fixedCountNode,
+    numberTypeNode,
+    structFieldTypeNode,
+    structTypeNode,
+    tupleTypeNode,
+} from '@codama/nodes';
 import { expect, test } from 'vitest';
 
 import { definedTypeNodeFromAnchorV01, GenericsV01 } from '../../src';
@@ -98,6 +106,21 @@ test('it unwraps nested generic types', () => {
                     type: tupleTypeNode([numberTypeNode('u64'), numberTypeNode('u8')]),
                 }),
             ]),
+        }),
+    );
+});
+
+test('it unwraps type aliases', () => {
+    // Anchor writes `pub type TickArrayBitmap = [u64; 8];` as `{ kind: 'type', alias }`.
+    const node = definedTypeNodeFromAnchorV01(
+        { name: 'TickArrayBitmap', type: { kind: 'type', alias: { array: ['u64', 8] } } },
+        {} as GenericsV01,
+    );
+
+    expect(node).toEqual(
+        definedTypeNode({
+            name: 'tickArrayBitmap',
+            type: arrayTypeNode(numberTypeNode('u64'), fixedCountNode(8)),
         }),
     );
 });
