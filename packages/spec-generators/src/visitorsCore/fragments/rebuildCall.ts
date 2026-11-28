@@ -99,9 +99,8 @@ function buildPositionalCall(
     // need explicit field mentions in the options bag; data attrs flow
     // through `...node`. If no visited child sits in the options bag,
     // it's just `{ ...node }`.
-    const identityOrder = getWalkOrder(node);
     const remainingChildren = new Set(remainingAttrs.filter(attr => isChildAttribute(attr.type)).map(a => a.name));
-    const visitedRemainingFields = identityOrder
+    const visitedRemainingFields = getWalkOrder(node)
         .filter(attr => remainingChildren.has(attr.name))
         .map(attr => buildField(attr, rebuildExprs.get(attr.name)));
 
