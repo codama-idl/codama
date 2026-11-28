@@ -59,18 +59,18 @@ test('debugStringVisitor', () => {
         node,
         `
 programNode [splToken.TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA]
-|   pdaNode [associatedToken]
 |   accountNode [mint]
 |   |   structTypeNode
 |   accountNode [token]
-|   |   structTypeNode
-|   eventNode [transferEvent]
 |   |   structTypeNode
 |   instructionNode [mintTokens]
 |   instructionNode [transferTokens]
 |   definedTypeNode [tokenState]
 |   |   enumTypeNode
 |   |   |   integerTypeNode [u8]
+|   pdaNode [associatedToken]
+|   eventNode [transferEvent]
+|   |   structTypeNode
 |   errorNode [1.invalidMint]
 |   errorNode [2.invalidToken]`,
     );

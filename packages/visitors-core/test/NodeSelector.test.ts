@@ -201,7 +201,7 @@ macro('[programNode]splToken', [splTokenProgram]);
 macro('christmasProgram', [christmasProgram]);
 
 // Select and filter owner nodes.
-macro('owner', [tokenAccountOwnerField, giftAccountOwnerField, wrappingPaperGoldOwnerField, openGiftOwnerAccount]);
+macro('owner', [tokenAccountOwnerField, giftAccountOwnerField, openGiftOwnerAccount, wrappingPaperGoldOwnerField]);
 macro('[structFieldTypeNode]owner', [tokenAccountOwnerField, giftAccountOwnerField, wrappingPaperGoldOwnerField]);
 macro('splToken.owner', [tokenAccountOwnerField]);
 macro('[instructionNode].owner', [openGiftOwnerAccount]);
@@ -217,13 +217,13 @@ macro('christmasProgram.wrappingPaper.gold.owner', [wrappingPaperGoldOwnerField]
 macro('wrappingPaper.*', [
     giftAccountWrappingPaperField.type,
     wrappingPaperEnum,
-    wrappingPaperEnum.size,
     wrappingPaperBlueVariant,
     wrappingPaperRedVariant,
     wrappingPaperEnumGold,
     wrappingPaperEnumGold.data!,
     wrappingPaperGoldOwnerField,
     wrappingPaperGoldOwnerField.type,
+    wrappingPaperEnum.size,
 ]);
 macro('wrappingPaper.[structFieldTypeNode]', [wrappingPaperGoldOwnerField]);
 macro('wrappingPaper.blue', [wrappingPaperBlueVariant]);
@@ -234,8 +234,8 @@ macro('[structFieldTypeNode].*', [
     tokenAccountMintField.type,
     tokenAccountAmountField.type,
     tokenAccountDelegatedAmountField.type,
-    tokenDelegatedAmountOption.prefix,
     tokenDelegatedAmountOption.item,
+    tokenDelegatedAmountOption.prefix,
     mintTokenAmountField.type,
     giftAccountOwnerField.type,
     giftAccountOpenedField.type,
@@ -245,8 +245,8 @@ macro('[structFieldTypeNode].*', [
     wrappingPaperGoldOwnerField.type,
 ]);
 macro('[structFieldTypeNode].*.*', [
-    tokenDelegatedAmountOption.prefix,
     tokenDelegatedAmountOption.item,
+    tokenDelegatedAmountOption.prefix,
     giftAccountOpenedField.type.size,
 ]);
 

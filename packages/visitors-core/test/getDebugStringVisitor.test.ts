@@ -52,7 +52,7 @@ test('it returns a string representing the main information of a node for debugg
 
     // Then we expect the following string.
     expect(result).toEqual(
-        'tupleTypeNode(integerTypeNode[u32], structTypeNode(structFieldTypeNode[firstname](stringTypeNode[utf8](sizePrefixTransformNode(integerTypeNode[u64]))), structFieldTypeNode[age](integerTypeNode[u32]), structFieldTypeNode[wallet](optionTypeNode(integerTypeNode[u16], publicKeyTypeNode)), structFieldTypeNode[industry](enumTypeNode(integerTypeNode[u8], enumVariantTypeNode[programming], enumVariantTypeNode[crypto], enumVariantTypeNode[music]))))',
+        'tupleTypeNode(integerTypeNode[u32], structTypeNode(structFieldTypeNode[firstname](stringTypeNode[utf8](sizePrefixTransformNode(integerTypeNode[u64]))), structFieldTypeNode[age](integerTypeNode[u32]), structFieldTypeNode[wallet](optionTypeNode(publicKeyTypeNode, integerTypeNode[u16])), structFieldTypeNode[industry](enumTypeNode(enumVariantTypeNode[programming], enumVariantTypeNode[crypto], enumVariantTypeNode[music], integerTypeNode[u8]))))',
     );
 });
 
@@ -75,14 +75,14 @@ test('it can create indented strings', () => {
 |   |   |   integerTypeNode [u32]
 |   |   structFieldTypeNode [wallet]
 |   |   |   optionTypeNode
-|   |   |   |   integerTypeNode [u16]
 |   |   |   |   publicKeyTypeNode
+|   |   |   |   integerTypeNode [u16]
 |   |   structFieldTypeNode [industry]
 |   |   |   enumTypeNode
-|   |   |   |   integerTypeNode [u8]
 |   |   |   |   enumVariantTypeNode [programming]
 |   |   |   |   enumVariantTypeNode [crypto]
-|   |   |   |   enumVariantTypeNode [music]`);
+|   |   |   |   enumVariantTypeNode [music]
+|   |   |   |   integerTypeNode [u8]`);
 });
 
 test('it reads the content of a textNode-valued attribute', () => {

@@ -26,14 +26,7 @@ import {
     validateRenderOptions,
 } from './options';
 
-export {
-    type GenerateOptions,
-    IDENTITY_VISITOR_WALK_ORDER,
-    KINDS_CONSTANT_UNIONS,
-    MERGE_VISITOR_WALK_ORDER,
-    type RenderOptions,
-    validateRenderOptions,
-} from './options';
+export { type GenerateOptions, KINDS_CONSTANT_UNIONS, type RenderOptions, validateRenderOptions } from './options';
 
 /**
  * Build the render map and write it to disk under `options.outputDir`.
@@ -64,7 +57,7 @@ export function getRenderMap(spec: Spec, options: RenderOptions): RenderMap<Frag
 function getPublicPagesRenderMap(spec: Spec, scope: RenderScope): RenderMap<Fragment> {
     return createPagesRenderMap(scope, [
         ['visitor:identityVisitor', getIdentityVisitorFragment(spec, NODE_CONFIGS, scope)],
-        ['visitor:mergeVisitor', getMergeVisitorFragment(spec, scope)],
+        ['visitor:mergeVisitor', getMergeVisitorFragment(spec)],
     ]);
 }
 

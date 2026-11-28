@@ -4,14 +4,11 @@ import { isChildAttribute, type NodeSpec, type Spec } from '@codama/spec';
 import { type NodeConstructorConfig } from '../../nodes';
 import { type ResolvedRenderOptions } from '../options';
 import { getVisitorFunctionName } from '../visitorFunctionName';
-import { getIdentityWalkOrder } from '../walkStep';
+import { getWalkOrder } from '../walkStep';
 import { getIdentityWalkStep } from './identityWalkStep';
 import { getRebuildCallFragment } from './rebuildCall';
 
-type IdentityScope = Pick<
-    ResolvedRenderOptions,
-    'identityVisitorWalkOrder' | 'mergeVisitorWalkOrder' | 'kindsConstantUnions'
->;
+type IdentityScope = Pick<ResolvedRenderOptions, 'kindsConstantUnions'>;
 
 /**
  * Render the full `generated/identityVisitor.ts` body: the function
@@ -72,16 +69,16 @@ function getIdentityDispatchBranch(
     const visitorFnName = getVisitorFunctionName(node.kind);
     // Compute one walk step per spec attribute. The rebuildExprs map
     // captures the per-attribute rebuild expression (data attrs →
-    // bare `node.<name>`; children → either a local name or an
-    // inline visit-and-filter chain).
+    // bare `node.<name>`; children → the local their pre-statement
+    // introduces).
     const stepByName = new Map<string, ReturnType<typeof getIdentityWalkStep>>();
     for (const attr of node.attributes) {
         stepByName.set(attr.name, getIdentityWalkStep(attr, config, spec, scope));
     }
-    // Emit pre-statements in identity walk order. The identity
-    // visitor's traversal sequence is observable from outside via
-    // `recordNodeStackVisitor` + selector matching.
-    const orderedChildren = getIdentityWalkOrder(node, scope);
+    // Every child is visited by its pre-statement, in walk order, so the
+    // identity visitor visits children in the same order as the merge
+    // visitor, list children included.
+    const orderedChildren = getWalkOrder(node);
     const preStatements = orderedChildren
         .map(attr => stepByName.get(attr.name)!.preStatement)
         .filter((p): p is Fragment => p !== undefined);
@@ -89,7 +86,7 @@ function getIdentityDispatchBranch(
     for (const attr of node.attributes) {
         rebuildExprs.set(attr.name, stepByName.get(attr.name)!.rebuildExpr);
     }
-    const rebuildCall = getRebuildCallFragment(node, config, rebuildExprs, scope);
+    const rebuildCall = getRebuildCallFragment(node, config, rebuildExprs);
     const bodyBlock = mergeFragments([...preStatements, rebuildCall], ps => ps.join('\n'));
 
     return fragment`if (keys.includes('${node.kind}')) { visitor.${visitorFnName} = function ${visitorFnName}(node) { ${bodyBlock} }; }`;

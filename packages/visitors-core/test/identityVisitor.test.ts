@@ -1,7 +1,18 @@
-import { assertIsNode, integerTypeNode, publicKeyTypeNode, tupleTypeNode } from '@codama/nodes';
+import {
+    assertIsNode,
+    enumTypeNode,
+    enumVariantTypeNode,
+    instructionAccountNode,
+    instructionNode,
+    instructionStatusNode,
+    integerTypeNode,
+    publicKeyTypeNode,
+    structTypeNode,
+    tupleTypeNode,
+} from '@codama/nodes';
 import { expect, test } from 'vitest';
 
-import { identityVisitor, interceptVisitor, visit } from '../src';
+import { identityVisitor, interceptVisitor, mergeVisitor, visit } from '../src';
 
 test('it visits all nodes and returns different instances of the same nodes', () => {
     // Given the following 3-nodes tree.
@@ -63,4 +74,53 @@ test('it can create partial visitors', () => {
     // And the unsupported node cannot be visited.
     // @ts-expect-error PublicKeyTypeNode is not supported.
     expect(() => visit(publicKeyTypeNode(), visitor)).toThrow();
+});
+
+test('it visits children in spec order, like the merge visitor', () => {
+    // Given an instruction whose single children (data, status) and list children (accounts) interleave in the spec,
+    // and an enum whose list child (variants) precedes its single child (size).
+    const node = tupleTypeNode([
+        enumTypeNode([enumVariantTypeNode('a')], { size: integerTypeNode('u16') }),
+        structTypeNode([]),
+    ]);
+    const instruction = instructionNode({
+        accounts: [instructionAccountNode({ identifier: 'authority', isSigner: true, isWritable: false })],
+        data: structTypeNode([]),
+        identifier: 'transfer',
+        status: instructionStatusNode('deprecated'),
+    });
+
+    // When we record the order in which the identity and merge visitors visit them.
+    const visitedBy = (visitor: Parameters<typeof interceptVisitor>[0]) => {
+        const events: string[] = [];
+        const interceptor = interceptVisitor(visitor, (node, next) => {
+            events.push(node.kind);
+            return next(node);
+        });
+        visit(node, interceptor);
+        visit(instruction, interceptor);
+        return events;
+    };
+    const identityEvents = visitedBy(identityVisitor());
+    const mergeEvents = visitedBy(
+        mergeVisitor(
+            () => null,
+            () => null,
+        ),
+    );
+
+    // Then both visit children in spec order: variants before size, and accounts, data then status.
+    const expected = [
+        'tupleTypeNode',
+        'enumTypeNode',
+        'enumVariantTypeNode',
+        'integerTypeNode',
+        'structTypeNode',
+        'instructionNode',
+        'instructionAccountNode',
+        'structTypeNode',
+        'instructionStatusNode',
+    ];
+    expect(identityEvents).toEqual(expected);
+    expect(mergeEvents).toEqual(expected);
 });

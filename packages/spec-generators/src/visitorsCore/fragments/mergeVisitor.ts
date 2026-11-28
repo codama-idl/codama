@@ -1,12 +1,9 @@
 import { type Fragment, fragment, mergeFragments, use } from '@codama/fragments/javascript';
 import { isChildAttribute, type NodeSpec, type Spec } from '@codama/spec';
 
-import { type ResolvedRenderOptions } from '../options';
 import { getVisitorFunctionName } from '../visitorFunctionName';
-import { getMergeWalkOrder } from '../walkStep';
+import { getWalkOrder } from '../walkStep';
 import { getMergeCollectFragment } from './mergeCollect';
-
-type MergeScope = Pick<ResolvedRenderOptions, 'mergeVisitorWalkOrder'>;
 
 /**
  * Render the full `generated/mergeVisitor.ts` body: the function
@@ -17,11 +14,11 @@ type MergeScope = Pick<ResolvedRenderOptions, 'mergeVisitorWalkOrder'>;
  * leaf function (returning `leafValue(node)` directly) and don't
  * appear in the dispatch table.
  */
-export function getMergeVisitorFragment(spec: Spec, scope: MergeScope): Fragment {
+export function getMergeVisitorFragment(spec: Spec): Fragment {
     const dispatchBranches = spec.categories
         .flatMap(c => c.nodes)
         .filter(node => node.attributes.some(attr => isChildAttribute(attr.type)))
-        .map(node => getMergeDispatchBranch(node, scope));
+        .map(node => getMergeDispatchBranch(node));
 
     const nodeType = use('type Node', '@codama/nodes');
     const nodeKindType = use('type NodeKind', '@codama/nodes');
@@ -57,11 +54,9 @@ export function mergeVisitor<TReturn, TNodeKind extends ${nodeKindType} = ${node
 `;
 }
 
-function getMergeDispatchBranch(node: NodeSpec, scope: MergeScope): Fragment {
+function getMergeDispatchBranch(node: NodeSpec): Fragment {
     const visitorFnName = getVisitorFunctionName(node.kind);
-    // Walk children in the merge-visitor walk order — observable
-    // from outside via `getDebugStringVisitor`.
-    const orderedChildren = getMergeWalkOrder(node, scope);
+    const orderedChildren = getWalkOrder(node);
     const collectFragments = orderedChildren
         .map(attr => getMergeCollectFragment(attr))
         .filter((f): f is Fragment => f !== undefined);

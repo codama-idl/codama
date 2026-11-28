@@ -32,7 +32,7 @@ test('debugStringVisitor', () => {
         node,
         `
 optionTypeNode [fixed]
-|   integerTypeNode [u64]
-|   publicKeyTypeNode`,
+|   publicKeyTypeNode
+|   integerTypeNode [u64]`,
     );
 });

@@ -24,8 +24,8 @@ export function mergeVisitor<TReturn, TNodeKind extends NodeKind = NodeKind>(
     if (keys.includes('arrayTypeNode')) {
         visitor.visitArrayType = function visitArrayType(node) {
             return merge(node, [
-                ...visit(this)(node.count),
                 ...visit(this)(node.item),
+                ...visit(this)(node.count),
                 ...(node.transforms ?? []).flatMap(visit(this)),
                 ...(node.plugins ?? []).flatMap(visit(this)),
             ]);
@@ -74,8 +74,8 @@ export function mergeVisitor<TReturn, TNodeKind extends NodeKind = NodeKind>(
     if (keys.includes('enumTypeNode')) {
         visitor.visitEnumType = function visitEnumType(node) {
             return merge(node, [
-                ...visit(this)(node.size),
                 ...(node.variants ?? []).flatMap(visit(this)),
+                ...visit(this)(node.size),
                 ...(node.transforms ?? []).flatMap(visit(this)),
                 ...(node.plugins ?? []).flatMap(visit(this)),
             ]);
@@ -127,9 +127,9 @@ export function mergeVisitor<TReturn, TNodeKind extends NodeKind = NodeKind>(
     if (keys.includes('mapTypeNode')) {
         visitor.visitMapType = function visitMapType(node) {
             return merge(node, [
-                ...visit(this)(node.count),
                 ...visit(this)(node.key),
                 ...visit(this)(node.value),
+                ...visit(this)(node.count),
                 ...(node.transforms ?? []).flatMap(visit(this)),
                 ...(node.plugins ?? []).flatMap(visit(this)),
             ]);
@@ -139,8 +139,8 @@ export function mergeVisitor<TReturn, TNodeKind extends NodeKind = NodeKind>(
     if (keys.includes('optionTypeNode')) {
         visitor.visitOptionType = function visitOptionType(node) {
             return merge(node, [
-                ...visit(this)(node.prefix),
                 ...visit(this)(node.item),
+                ...visit(this)(node.prefix),
                 ...(node.transforms ?? []).flatMap(visit(this)),
                 ...(node.plugins ?? []).flatMap(visit(this)),
             ]);
@@ -170,8 +170,8 @@ export function mergeVisitor<TReturn, TNodeKind extends NodeKind = NodeKind>(
     if (keys.includes('setTypeNode')) {
         visitor.visitSetType = function visitSetType(node) {
             return merge(node, [
-                ...visit(this)(node.count),
                 ...visit(this)(node.item),
+                ...visit(this)(node.count),
                 ...(node.transforms ?? []).flatMap(visit(this)),
                 ...(node.plugins ?? []).flatMap(visit(this)),
             ]);
@@ -753,13 +753,13 @@ export function mergeVisitor<TReturn, TNodeKind extends NodeKind = NodeKind>(
         visitor.visitInstruction = function visitInstruction(node) {
             return merge(node, [
                 ...(node.docs !== undefined && typeof node.docs !== 'string' ? visit(this)(node.docs) : []),
-                ...(node.status ? visit(this)(node.status) : []),
                 ...(node.accounts ?? []).flatMap(visit(this)),
                 ...(node.data ? visit(this)(node.data) : []),
                 ...(node.returnData ? visit(this)(node.returnData) : []),
                 ...(node.remainingAccounts ?? []).flatMap(visit(this)),
                 ...(node.byteDeltas ?? []).flatMap(visit(this)),
                 ...(node.discriminators ?? []).flatMap(visit(this)),
+                ...(node.status ? visit(this)(node.status) : []),
                 ...(node.subInstructions ?? []).flatMap(visit(this)),
                 ...(node.provides ?? []).flatMap(visit(this)),
                 ...(node.display ? visit(this)(node.display) : []),
@@ -807,11 +807,11 @@ export function mergeVisitor<TReturn, TNodeKind extends NodeKind = NodeKind>(
         visitor.visitProgram = function visitProgram(node) {
             return merge(node, [
                 ...(node.docs !== undefined && typeof node.docs !== 'string' ? visit(this)(node.docs) : []),
-                ...(node.pdas ?? []).flatMap(visit(this)),
                 ...(node.accounts ?? []).flatMap(visit(this)),
-                ...(node.events ?? []).flatMap(visit(this)),
                 ...(node.instructions ?? []).flatMap(visit(this)),
                 ...(node.definedTypes ?? []).flatMap(visit(this)),
+                ...(node.pdas ?? []).flatMap(visit(this)),
+                ...(node.events ?? []).flatMap(visit(this)),
                 ...(node.errors ?? []).flatMap(visit(this)),
                 ...(node.constants ?? []).flatMap(visit(this)),
                 ...(node.plugins ?? []).flatMap(visit(this)),
