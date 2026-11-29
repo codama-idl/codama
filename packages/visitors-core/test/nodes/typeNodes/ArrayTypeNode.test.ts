@@ -30,8 +30,8 @@ test('debugStringVisitor', () => {
         node,
         `
 arrayTypeNode
+|   publicKeyTypeNode
 |   prefixedCountNode
-|   |   integerTypeNode [u64]
-|   publicKeyTypeNode`,
+|   |   integerTypeNode [u64]`,
     );
 });

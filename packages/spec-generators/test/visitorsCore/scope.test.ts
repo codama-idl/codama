@@ -27,13 +27,9 @@ describe('buildRenderScope', () => {
         expect(scope.symbolicModules.get('helper:Visitor')).toBe('../visitor');
     });
 
-    it('defaults the walk-order and kinds-constant union tables when omitted from options', () => {
+    it('defaults the kinds-constant union table when omitted from options', () => {
         const scope = buildRenderScope(options);
-        // The defaulted maps carry the live v2 spec content; assert
-        // a representative key from each rather than the full set.
         expect(scope.kindsConstantUnions.has('typeNode')).toBe(true);
-        expect(scope.mergeVisitorWalkOrder.get('arrayTypeNode')).toEqual(['count', 'item', 'transforms']);
-        expect(scope.identityVisitorWalkOrder.get('programNode')?.[0]).toBe('accounts');
     });
 
     it('honours caller-supplied kindsConstantUnions overrides', () => {

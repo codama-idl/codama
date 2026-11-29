@@ -10,18 +10,18 @@ import { getUnionKindListFragment } from './unionConstant';
 /**
  * The two pieces an identity-visitor body needs for one attribute:
  *
- *   - `preStatement`: a hoisted statement (or block of statements) that
- *     visits the child and asserts its kind. Single-node visits return
- *     `null` from the surrounding visitor when the visit yields `null`;
- *     optional single-node visits collapse `null` into `undefined`.
- *     Array visits have no pre-statement (the work lives inline in the
- *     rebuild expression).
+ *   - `preStatement`: a statement (or block of statements) that visits
+ *     the child into a local, before the constructor call. Every child
+ *     gets one, so the visitor body visits children in walk order, list
+ *     children included. Single-node visits return `null` from the
+ *     surrounding visitor when the visit yields `null`; optional
+ *     single-node visits collapse `null` into `undefined`; array visits
+ *     drop `null` items through a `.map(...).filter(...)` chain. Data
+ *     attributes have no pre-statement.
  *   - `rebuildExpr`: the JS expression that names the visited value in
  *     the constructor call's rebuild block. For data attributes this is
- *     `node.<name>`; for visited single-node children it's the local
- *     name introduced by `preStatement`; for visited arrays it's the
- *     `.map(...).filter(...)` chain (or its optional `?: undefined`
- *     wrapper) inlined.
+ *     `node.<name>`; for visited children it's the local name introduced
+ *     by `preStatement`.
  *
  * Required arrays uniformly emit `(node.<x> ?? [])` rather than
  * `node.<x>` — defensive against partial IDL JSON, matching the
@@ -79,7 +79,7 @@ export function getIdentityWalkStep(
 
         case 'arrayNode': {
             const filterCall = use('removeNullAndAssertIsNodeFilter', '@codama/nodes');
-            return buildArrayStep(fieldAccess, optional, {
+            return buildArrayStep(localName, fieldAccess, optional, {
                 filterArg: fragment`'${shape.nodeKind}'`,
                 filterCall,
                 visitThis,
@@ -88,7 +88,7 @@ export function getIdentityWalkStep(
 
         case 'arrayUnion': {
             const filterCall = use('removeNullAndAssertIsNodeFilter', '@codama/nodes');
-            return buildArrayStep(fieldAccess, optional, {
+            return buildArrayStep(localName, fieldAccess, optional, {
                 filterArg: getUnionKindListFragment(shape.unionName, spec, options),
                 filterCall,
                 visitThis,
@@ -155,18 +155,19 @@ function buildTextStep(
 }
 
 function buildArrayStep(
+    localName: string,
     fieldAccess: string,
     optional: boolean,
     deps: { readonly filterArg: Fragment; readonly filterCall: Fragment; readonly visitThis: Fragment },
 ): IdentityWalkStep {
     const { filterArg, filterCall, visitThis } = deps;
     if (optional) {
-        const expr = fragment`${fieldAccess} ? ${fieldAccess}.map(${visitThis}).filter(${filterCall}(${filterArg})) : undefined`;
-        return { preStatement: undefined, rebuildExpr: expr };
+        const preStatement = fragment`const ${localName} = ${fieldAccess} ? ${fieldAccess}.map(${visitThis}).filter(${filterCall}(${filterArg})) : undefined;`;
+        return { preStatement, rebuildExpr: fragment`${localName}` };
     }
     // Defensive `?? []` on every required-array child attribute — the
     // identity visitor tolerates `undefined` at runtime so it can
     // safely normalise a partial IDL JSON parsed via `createFromJson`.
-    const expr = fragment`(${fieldAccess} ?? []).map(${visitThis}).filter(${filterCall}(${filterArg}))`;
-    return { preStatement: undefined, rebuildExpr: expr };
+    const preStatement = fragment`const ${localName} = (${fieldAccess} ?? []).map(${visitThis}).filter(${filterCall}(${filterArg}));`;
+    return { preStatement, rebuildExpr: fragment`${localName}` };
 }

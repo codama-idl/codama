@@ -2,8 +2,7 @@ import { type Fragment, fragment, mergeFragments, use } from '@codama/fragments/
 import { type AttributeSpec, isChildAttribute, type NodeSpec } from '@codama/spec';
 
 import { type NodeConstructorConfig } from '../../nodes';
-import { type ResolvedRenderOptions } from '../options';
-import { getIdentityWalkOrder } from '../walkStep';
+import { getWalkOrder } from '../walkStep';
 
 /**
  * Render the constructor call that rebuilds a node at the end of an
@@ -30,36 +29,29 @@ import { getIdentityWalkOrder } from '../walkStep';
  *     fields the visitor doesn't touch.
  *
  * The mapping from attribute → rebuild expression is supplied via
- * `rebuildExprs`, keyed by attribute name. Data attributes always
- * resolve to `node.<name>` (the walk-step helper emits that for them).
+ * `rebuildExprs`, keyed by attribute name. Data attributes resolve to
+ * `node.<name>` and children to the local their pre-statement visited
+ * them into, so the call itself visits nothing: the children are listed
+ * in walk order only to keep the output stable.
  */
 export function getRebuildCallFragment(
     node: NodeSpec,
     config: NodeConstructorConfig | undefined,
     rebuildExprs: ReadonlyMap<string, Fragment>,
-    options: Pick<ResolvedRenderOptions, 'identityVisitorWalkOrder' | 'mergeVisitorWalkOrder'>,
 ): Fragment {
     const constructorRef = use(node.kind, '@codama/nodes');
     if (config === undefined || config.positionalArgs === undefined) {
-        return buildObjectInputCall(node, constructorRef, rebuildExprs, options);
+        return buildObjectInputCall(node, constructorRef, rebuildExprs);
     }
-    return buildPositionalCall(node, config, config.positionalArgs, constructorRef, rebuildExprs, options);
+    return buildPositionalCall(node, config, config.positionalArgs, constructorRef, rebuildExprs);
 }
 
 function buildObjectInputCall(
     node: NodeSpec,
     constructorRef: Fragment,
     rebuildExprs: ReadonlyMap<string, Fragment>,
-    options: Pick<ResolvedRenderOptions, 'identityVisitorWalkOrder' | 'mergeVisitorWalkOrder'>,
 ): Fragment {
-    // Order matters: JS evaluates object-literal field assignments in
-    // source order, so the rebuild's field order IS the visitor's
-    // walk order for inline visit-and-filter chains. Use the identity
-    // walk order so the visitor's traversal sequence matches what
-    // `recordNodeStackVisitor` + selector matching observe.
-    const visitedChildFields = getIdentityWalkOrder(node, options).map(attr =>
-        buildField(attr, rebuildExprs.get(attr.name)),
-    );
+    const visitedChildFields = getWalkOrder(node).map(attr => buildField(attr, rebuildExprs.get(attr.name)));
 
     if (visitedChildFields.length === 0) {
         return fragment`return ${constructorRef}({ ...node });`;
@@ -75,7 +67,6 @@ function buildPositionalCall(
     positionalArgs: readonly string[],
     constructorRef: Fragment,
     rebuildExprs: ReadonlyMap<string, Fragment>,
-    options: Pick<ResolvedRenderOptions, 'identityVisitorWalkOrder' | 'mergeVisitorWalkOrder'>,
 ): Fragment {
     const positionalSet = new Set(positionalArgs);
     const positionalFragments = positionalArgs.map(name => {
@@ -107,12 +98,9 @@ function buildPositionalCall(
     // Hybrid: positionals + options bag. Only **visited child** attrs
     // need explicit field mentions in the options bag; data attrs flow
     // through `...node`. If no visited child sits in the options bag,
-    // it's just `{ ...node }`. Walk order matters: JS evaluates the
-    // options-bag literal's fields in source order, so honour the
-    // identity walk order for the children in the bag.
-    const identityOrder = getIdentityWalkOrder(node, options);
+    // it's just `{ ...node }`.
     const remainingChildren = new Set(remainingAttrs.filter(attr => isChildAttribute(attr.type)).map(a => a.name));
-    const visitedRemainingFields = identityOrder
+    const visitedRemainingFields = getWalkOrder(node)
         .filter(attr => remainingChildren.has(attr.name))
         .map(attr => buildField(attr, rebuildExprs.get(attr.name)));
 

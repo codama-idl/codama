@@ -14,9 +14,12 @@ import {
     isNode,
     pdaLinkNode,
     pdaNode,
+    pdaValueNode,
     programLinkNode,
     programNode,
+    publicKeyTypeNode,
     rootNode,
+    variablePdaSeedNode,
 } from '@codama/nodes';
 import { expect, test } from 'vitest';
 
@@ -127,6 +130,42 @@ test('it records pda nodes', () => {
     expect(linkables.getPath([pdaLinkNode('pdaB', { program: programLinkNode('myProgram') })])).toEqual([
         node,
         (node.pdas ?? [])[1],
+    ]);
+});
+
+test('it resolves pda links to the pda of the program rather than an inline pda of the same identifier', () => {
+    // Given a program pda and an instruction account defaulting to an inline pda of the same identifier.
+    const node = programNode({
+        identifier: 'myProgram',
+        instructions: [
+            instructionNode({
+                accounts: [
+                    instructionAccountNode({
+                        defaultValue: pdaValueNode(
+                            pdaNode({
+                                identifier: 'counter',
+                                seeds: [variablePdaSeedNode('authority', publicKeyTypeNode())],
+                            }),
+                        ),
+                        identifier: 'counter',
+                        isSigner: false,
+                        isWritable: true,
+                    }),
+                ],
+                identifier: 'increment',
+            }),
+        ],
+        pdas: [pdaNode({ identifier: 'counter', seeds: [] })],
+        publicKey: '1111',
+    });
+
+    // When we record its linkable nodes.
+    const linkables = getLinkablesFromNode(node);
+
+    // Then a link to that pda resolves to the pda of the program.
+    expect(linkables.getPath([pdaLinkNode('counter', { program: programLinkNode('myProgram') })])).toEqual([
+        node,
+        (node.pdas ?? [])[0],
     ]);
 });
 

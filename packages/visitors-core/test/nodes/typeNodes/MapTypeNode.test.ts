@@ -42,10 +42,10 @@ test('debugStringVisitor', () => {
         node,
         `
 mapTypeNode
-|   prefixedCountNode
-|   |   integerTypeNode [u8]
 |   stringTypeNode [utf8]
 |   |   fixedSizeTransformNode [32]
-|   publicKeyTypeNode`,
+|   publicKeyTypeNode
+|   prefixedCountNode
+|   |   integerTypeNode [u8]`,
     );
 });

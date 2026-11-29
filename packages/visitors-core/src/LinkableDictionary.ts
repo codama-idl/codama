@@ -62,6 +62,13 @@ type InstructionDictionary = {
 export class LinkableDictionary {
     readonly programs: Map<string, ProgramDictionary> = new Map();
 
+    /**
+     * Record a linkable node, replacing any node of the same kind and
+     * identifier recorded before it. Visitors record nodes in spec order,
+     * so a pda of the program is recorded after the instructions, and a
+     * link to it resolves to that pda rather than to a pda inlined in a
+     * `pdaValueNode` with the same identifier.
+     */
     recordPath(linkablePath: NodePath<LinkableNode>): this {
         const linkableNode = getLastNodeFromPath(linkablePath);
         const programDictionary = this.getOrCreateProgramDictionary(linkablePath);

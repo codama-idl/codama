@@ -29,7 +29,7 @@ test('debugStringVisitor', () => {
         node,
         `
 setTypeNode
-|   remainderCountNode
-|   publicKeyTypeNode`,
+|   publicKeyTypeNode
+|   remainderCountNode`,
     );
 });

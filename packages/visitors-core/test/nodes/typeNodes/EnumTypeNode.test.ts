@@ -60,7 +60,6 @@ test('debugStringVisitor', () => {
         node,
         `
 enumTypeNode
-|   integerTypeNode [u64]
 |   enumVariantTypeNode [quit]
 |   enumVariantTypeNode [write]
 |   |   tupleTypeNode
@@ -71,6 +70,7 @@ enumTypeNode
 |   |   |   structFieldTypeNode [x]
 |   |   |   |   integerTypeNode [u32]
 |   |   |   structFieldTypeNode [y]
-|   |   |   |   integerTypeNode [u32]`,
+|   |   |   |   integerTypeNode [u32]
+|   integerTypeNode [u64]`,
     );
 });

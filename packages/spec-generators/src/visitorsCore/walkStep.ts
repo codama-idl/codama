@@ -1,7 +1,5 @@
 import { type AttributeSpec, isChildAttribute, type NodeSpec, type TypeExpr } from '@codama/spec';
 
-import { type ResolvedRenderOptions } from './options';
-
 /**
  * Visitor-side classification of an attribute type. Drives both the
  * identity-visitor walk (visit + assert + rebuild) and the merge-visitor
@@ -57,64 +55,12 @@ export function getChildShape(typeExpr: TypeExpr): ChildShape {
 }
 
 /**
- * Return the node's child attributes in the order the merge visitor
- * should walk them. Falls back to spec-declaration order; nodes with
- * an explicit override in `options.mergeVisitorWalkOrder` use that
- * instead.
+ * Return the node's child attributes in the order both visitors walk
+ * them: spec-declaration order, like the Rust visitors. The walk order
+ * is observable from outside, through `getDebugStringVisitor` for the
+ * merge visitor and through `recordNodeStackVisitor` + selector
+ * matching for the identity visitor.
  */
-export function getMergeWalkOrder(
-    node: NodeSpec,
-    options: Pick<ResolvedRenderOptions, 'mergeVisitorWalkOrder'>,
-): readonly AttributeSpec[] {
-    return resolveWalkOrder(node, options.mergeVisitorWalkOrder, 'mergeVisitorWalkOrder');
-}
-
-/**
- * Return the node's child attributes in the order the identity visitor
- * should walk them. The identity visitor's order is independent from
- * the merge visitor's — for `programNode` and `instructionNode` the
- * historic hand-written rebuilds walked attributes in JS object-
- * literal evaluation order (effectively alphabetical), and that order
- * is observable through `recordNodeStackVisitor` + selector matching.
- *
- * Nodes without an entry in `options.identityVisitorWalkOrder` fall
- * back to the merge visitor's walk order, then to spec-declaration
- * order. Identity-specific overrides only need to list the genuinely
- * divergent cases.
- */
-export function getIdentityWalkOrder(
-    node: NodeSpec,
-    options: Pick<ResolvedRenderOptions, 'identityVisitorWalkOrder' | 'mergeVisitorWalkOrder'>,
-): readonly AttributeSpec[] {
-    if (options.identityVisitorWalkOrder.has(node.kind)) {
-        return resolveWalkOrder(node, options.identityVisitorWalkOrder, 'identityVisitorWalkOrder');
-    }
-    return getMergeWalkOrder(node, options);
-}
-
-function resolveWalkOrder(
-    node: NodeSpec,
-    table: ReadonlyMap<string, readonly string[]>,
-    tableName: string,
-): readonly AttributeSpec[] {
-    const children = node.attributes.filter(attr => isChildAttribute(attr.type));
-    const override = table.get(node.kind);
-    if (!override) return children;
-
-    // The override enumerates the node's *declared* children. Base
-    // attributes (e.g. the universal `plugins`) are appended to every
-    // node last and are deliberately absent from the override maps —
-    // resolve the override over the children it names, then force-append
-    // any remaining children (the base attributes) in declaration order.
-    const byName = new Map(children.map(c => [c.name, c]));
-    const overrideSet = new Set(override);
-    const unknown = override.filter(n => !byName.has(n));
-    if (unknown.length > 0) {
-        throw new Error(
-            `${tableName} for "${node.kind}" is out of sync with the spec: unknown attribute(s) ${JSON.stringify(unknown)}.`,
-        );
-    }
-    const ordered = override.map(name => byName.get(name)!);
-    const trailing = children.filter(c => !overrideSet.has(c.name));
-    return [...ordered, ...trailing];
+export function getWalkOrder(node: NodeSpec): readonly AttributeSpec[] {
+    return node.attributes.filter(attr => isChildAttribute(attr.type));
 }
