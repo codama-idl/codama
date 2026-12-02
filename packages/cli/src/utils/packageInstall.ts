@@ -5,7 +5,6 @@ import { ChildCommand, createChildCommand, formatChildCommand, spawnChildCommand
 import { logError, logInfo, logSuccess, logWarning } from './logs';
 import { getPackageJsonDependencies } from './packageJson';
 import { getPackageManager } from './packageManager';
-import { getInstallSpecifier } from './packageTag';
 import { PROMPT_OPTIONS } from './prompts';
 
 export async function getPackageManagerInstallCommand(
@@ -79,4 +78,27 @@ async function confirmInstallation(): Promise<boolean> {
         PROMPT_OPTIONS,
     );
     return dependencyResult.installDependencies;
+}
+
+/**
+ * The pre-release tag of a version, e.g. `rc` for `2.0.0-rc.1`, or `undefined` for a stable version.
+ */
+export function getPrereleaseTag(version: string): string | undefined {
+    return /^\d+\.\d+\.\d+-([a-z]+)/i.exec(version)?.[1];
+}
+
+/**
+ * The specifier to install a package with. Codama packages get the pre-release tag of the CLI,
+ * e.g. `@codama/upgrade@rc` from `@codama/cli@2.0.0-rc.1`, since a pre-release of the CLI belongs
+ * to the next major of Codama, whose packages publish under that tag while `latest` still points
+ * at the previous major. Other packages, and every package for a stable CLI, are installed as named.
+ */
+export function getInstallSpecifier(packageName: string, cliVersion: string = __VERSION__): string {
+    const tag = getPrereleaseTag(cliVersion);
+    if (!tag || !isCodamaPackage(packageName)) return packageName;
+    return `${packageName}@${tag}`;
+}
+
+function isCodamaPackage(packageName: string): boolean {
+    return packageName === 'codama' || packageName.startsWith('@codama/');
 }

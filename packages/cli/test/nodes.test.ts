@@ -5,12 +5,14 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { CliError } from '../src/utils/errors';
 import { importModuleItem } from '../src/utils/import';
 import { getRootNodeFromIdl } from '../src/utils/nodes';
-import { installMissingDependencies } from '../src/utils/packageInstall';
+import { getInstallSpecifier, installMissingDependencies } from '../src/utils/packageInstall';
 import { tryGetPackageJson } from '../src/utils/packageJson';
-import { getInstallSpecifier } from '../src/utils/packageTag';
 
 vi.mock('../src/utils/import', () => ({ importModuleItem: vi.fn() }));
-vi.mock('../src/utils/packageInstall', () => ({ installMissingDependencies: vi.fn() }));
+vi.mock('../src/utils/packageInstall', async importOriginal => ({
+    ...(await importOriginal<typeof import('../src/utils/packageInstall')>()),
+    installMissingDependencies: vi.fn(),
+}));
 vi.mock('../src/utils/packageJson', () => ({ tryGetPackageJson: vi.fn() }));
 
 const importModuleItemMock = vi.mocked(importModuleItem);

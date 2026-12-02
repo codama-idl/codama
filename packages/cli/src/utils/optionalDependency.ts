@@ -2,9 +2,8 @@ import pico from 'picocolors';
 
 import { CliError } from './errors';
 import { importModuleItem } from './import';
-import { installMissingDependencies } from './packageInstall';
+import { getInstallSpecifier, installMissingDependencies } from './packageInstall';
 import { tryGetPackageJson } from './packageJson';
-import { getInstallSpecifier } from './packageTag';
 
 export type ImportOptionalDependencyOptions = {
     /** The package to import, e.g. `@codama/nodes-from-anchor`. */
