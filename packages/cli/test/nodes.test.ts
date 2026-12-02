@@ -7,6 +7,7 @@ import { importModuleItem } from '../src/utils/import';
 import { getRootNodeFromIdl } from '../src/utils/nodes';
 import { installMissingDependencies } from '../src/utils/packageInstall';
 import { tryGetPackageJson } from '../src/utils/packageJson';
+import { getInstallSpecifier } from '../src/utils/packageTag';
 
 vi.mock('../src/utils/import', () => ({ importModuleItem: vi.fn() }));
 vi.mock('../src/utils/packageInstall', () => ({ installMissingDependencies: vi.fn() }));
@@ -46,7 +47,7 @@ describe('getRootNodeFromIdl', () => {
             `${pico.bold('Missing dependency')}: @codama/nodes-from-anchor`,
             'No package.json was found, so Codama did not install dependencies in this directory.',
             `${pico.bold('Re-run with')}: ${pico.yellow(
-                'npx -p codama -p @codama/nodes-from-anchor codama convert anchor.json codama.json',
+                `npx -p ${getInstallSpecifier('codama')} -p ${getInstallSpecifier('@codama/nodes-from-anchor')} codama convert anchor.json codama.json`,
             )}`,
         ]);
         expect(installMissingDependenciesMock).not.toHaveBeenCalled();

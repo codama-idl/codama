@@ -11,6 +11,7 @@ import { CliError } from '../src/utils/errors';
 import { importModuleItem } from '../src/utils/import';
 import { installMissingDependencies } from '../src/utils/packageInstall';
 import { tryGetPackageJson } from '../src/utils/packageJson';
+import { getInstallSpecifier } from '../src/utils/packageTag';
 
 vi.mock('../src/utils/import', () => ({ importModuleItem: vi.fn() }));
 vi.mock('../src/utils/packageInstall', () => ({ installMissingDependencies: vi.fn() }));
@@ -130,7 +131,7 @@ test('it suggests npx without installing when package.json and the upgrade packa
     expect(error.items).toEqual([
         `${pico.bold('Missing dependency')}: @codama/upgrade`,
         'No package.json was found, so Codama did not install dependencies in this directory.',
-        `${pico.bold('Re-run with')}: ${pico.yellow(`npx -p codama -p @codama/upgrade codama upgrade ${idlPath} out.json`)}`,
+        `${pico.bold('Re-run with')}: ${pico.yellow(`npx -p ${getInstallSpecifier('codama')} -p ${getInstallSpecifier('@codama/upgrade')} codama upgrade ${idlPath} out.json`)}`,
     ]);
     expect(installMissingDependenciesMock).not.toHaveBeenCalled();
     expect(readIdl(idlPath)).toEqual(oldIdl);

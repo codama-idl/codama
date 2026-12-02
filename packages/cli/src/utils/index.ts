@@ -8,6 +8,7 @@ export * from './optionalDependency';
 export * from './packageInstall';
 export * from './packageJson';
 export * from './packageManager';
+export * from './packageTag';
 export * from './promises';
 export * from './prompts';
 export * from './visitors';
