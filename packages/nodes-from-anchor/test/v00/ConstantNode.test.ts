@@ -9,6 +9,7 @@ import {
     numberValueNode,
     publicKeyTypeNode,
     publicKeyValueNode,
+    sizePrefixTypeNode,
     stringTypeNode,
     stringValueNode,
 } from '@codama/nodes';
@@ -120,4 +121,17 @@ test('it parses constants in full program', () => {
     expect((node.constants ?? [])[1]).toEqual(
         constantNode('seedPrefix', bytesTypeNode(), bytesValueNode('base16', '616263')),
     );
+});
+
+test('it removes the quotes Anchor keeps around string constants', () => {
+    // When we convert string constants whose values Anchor writes with their quotes.
+    const seed = constantNodeFromAnchorV00({ name: 'seed', type: 'string', value: '"anchor"' });
+    const escaped = constantNodeFromAnchorV00({ name: 'greeting', type: 'string', value: '"say \\"hi\\""' });
+    const untyped = constantNodeFromAnchorV00({ name: 'label', value: '"untyped"' });
+
+    // Then we expect the values without their quotes.
+    const type = sizePrefixTypeNode(stringTypeNode('utf8'), numberTypeNode('u32'));
+    expect(seed).toEqual(constantNode('seed', type, stringValueNode('anchor')));
+    expect(escaped).toEqual(constantNode('greeting', type, stringValueNode('say "hi"')));
+    expect(untyped).toEqual(constantNode('label', stringTypeNode('utf8'), stringValueNode('untyped')));
 });
