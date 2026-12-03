@@ -48,11 +48,15 @@ async function doInit(explicitOutput: string | undefined, options: InitOptions) 
 
     // Check dependencies.
     const isAnchor = await isAnchorIdl(result.idlPath);
-    await installMissingDependencies(`Your configuration requires additional dependencies.`, [
-        ...(isAnchor ? ['@codama/nodes-from-anchor'] : []),
-        ...(result.scripts.includes('js') ? ['@codama/renderers-js'] : []),
-        ...(result.scripts.includes('rust') ? ['@codama/renderers-rust'] : []),
-    ]);
+    await installMissingDependencies(
+        `Your configuration requires additional dependencies.`,
+        [
+            ...(isAnchor ? ['@codama/nodes-from-anchor'] : []),
+            ...(result.scripts.includes('js') ? ['@codama/renderers-js'] : []),
+            ...(result.scripts.includes('rust') ? ['@codama/renderers-rust'] : []),
+        ],
+        { skipPrompt: options.default },
+    );
 
     // Write configuration file.
     const content = getContentFromPromptResult(result, configFileType);

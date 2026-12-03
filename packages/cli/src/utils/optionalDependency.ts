@@ -2,7 +2,7 @@ import pico from 'picocolors';
 
 import { CliError } from './errors';
 import { importModuleItem } from './import';
-import { installMissingDependencies } from './packageInstall';
+import { getInstallSpecifier, installMissingDependencies } from './packageInstall';
 import { tryGetPackageJson } from './packageJson';
 
 export type ImportOptionalDependencyOptions = {
@@ -56,7 +56,8 @@ async function resolveOptionalDependency<T>(options: ImportOptionalDependencyOpt
 
 function getNpxCommand(options: ImportOptionalDependencyOptions): string {
     const commandArgs = options.npxCommandArgs ?? ['[...]'];
-    return ['npx', '-p', 'codama', '-p', options.from, 'codama', ...commandArgs].join(' ');
+    const packages = ['-p', getInstallSpecifier('codama'), '-p', getInstallSpecifier(options.from)];
+    return ['npx', ...packages, 'codama', ...commandArgs].join(' ');
 }
 
 function isMissingModuleError(error: unknown): boolean {
