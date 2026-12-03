@@ -111,8 +111,9 @@ export async function createAccountMetas<
                 (input === undefined || input === null) &&
                 (instruction.optionalAccountStrategy ?? 'programId') === 'programId' &&
                 address === programAddress;
-            const isSigner = !isResolvedToProgramId && isSignerAccount(account, signers);
-            const role = getAccountRole(isSigner, !isResolvedToProgramId && Boolean(account.isWritable));
+            const role = isResolvedToProgramId
+                ? AccountRole.READONLY
+                : getAccountRole(isSignerAccount(account, signers), Boolean(account.isWritable));
             return { address, role } satisfies AccountMeta;
         }),
     );
