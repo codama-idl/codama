@@ -1,5 +1,11 @@
 # @codama/nodes-from-anchor
 
+## 2.0.0-rc.2
+
+### Patch Changes
+
+- [#1290](https://github.com/codama-idl/codama/pull/1290) [`8bf7e2a`](https://github.com/codama-idl/codama/commit/8bf7e2af6cb2ae5c0eac2b1c54067241a0215c38) Thanks [@Iamsohungrynow](https://github.com/Iamsohungrynow)! - Remove the quotes Anchor keeps around string constants, e.g. `pub const SEED: &str = "anchor";` now gives the value `anchor` instead of `"anchor"`.
+
 ## 2.0.0-rc.1
 
 ### Patch Changes
