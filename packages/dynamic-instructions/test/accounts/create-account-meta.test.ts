@@ -218,3 +218,20 @@ describe('createAccountMeta: UNSUPPORTED_OPTIONAL_ACCOUNT_STRATEGY', () => {
         );
     });
 });
+
+describe('createAccountMeta: optional accounts', () => {
+    test('it does not sign with the program address of optional signers', async () => {
+        // Given an optional signer, with the default `programId` strategy.
+        const ix = instructionNode({
+            accounts: [
+                instructionAccountNode({ isOptional: true, isSigner: true, isWritable: false, name: 'authority' }),
+            ],
+            name: 'create',
+        });
+
+        // Then it resolves to the program address as a readonly non-signer.
+        expect(await createAccountMeta(makeRoot(ix), ix, {}, { authority: null })).toStrictEqual([
+            { address: address(PROGRAM_KEY), role: AccountRole.READONLY },
+        ]);
+    });
+});
