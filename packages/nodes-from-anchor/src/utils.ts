@@ -80,15 +80,9 @@ export function parseConstantValue(valueString: string, type: TypeNode): { type:
     const stringFallback = { type: stringTypeNode('utf8'), value: stringValueNode(valueString) };
 
     if (isNode(type, 'bytesTypeNode')) {
-        try {
-            const parsed: unknown = JSON.parse(valueString);
-            if (isByteArray(parsed)) {
-                return { type, value: bytesValueNode('base16', hex(new Uint8Array(parsed))) };
-            }
-        } catch {
-            // Not JSON: fall through to the string fallback below.
-        }
-        return stringFallback;
+        const parsed = tryParseJson(valueString);
+        if (!isByteArray(parsed)) return stringFallback;
+        return { type, value: bytesValueNode('base16', hex(new Uint8Array(parsed))) };
     }
 
     if (isNode(type, 'integerTypeNode')) {
@@ -113,22 +107,22 @@ export function parseConstantValue(valueString: string, type: TypeNode): { type:
     }
 
     if (isNode(type, 'stringTypeNode')) {
-        return { type, value: stringValueNode(unquoteString(valueString) ?? valueString) };
+        // Anchor keeps the quotes of string constants, e.g. `"seed"`, since it stores the
+        // `Debug` output of the value, or its Rust source in legacy IDLs. Rust escapes that
+        // are not valid JSON, e.g. `\u{1F600}` or `\0`, and raw strings keep their quotes.
+        const parsed = tryParseJson(valueString);
+        return { type, value: stringValueNode(typeof parsed === 'string' ? parsed : valueString) };
     }
 
     return { type, value: stringValueNode(valueString) };
 }
 
-/**
- * The content of a quoted string constant, e.g. `"seed"` → `seed`. Anchor
- * keeps the quotes since it stores the `Debug` output of the value, or its
- * Rust source in legacy IDLs.
- */
-function unquoteString(valueString: string): string | undefined {
+/** The parsed JSON value of the given string, or `undefined` if it is not valid JSON. */
+function tryParseJson(valueString: string): unknown {
     try {
-        const parsed: unknown = JSON.parse(valueString);
-        return typeof parsed === 'string' ? parsed : undefined;
+        return JSON.parse(valueString);
     } catch {
+        // Not JSON: callers fall back to the raw string.
         return undefined;
     }
 }
