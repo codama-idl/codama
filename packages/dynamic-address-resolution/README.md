@@ -102,11 +102,12 @@ Instruction data fields whose default value is injected from account data, e.g. 
 import { resolveInstructionDataDefaultValues } from '@codama/dynamic-address-resolution';
 import { getNodeValueCodec } from '@codama/dynamic-codecs';
 
+const path = [root, root.program, transferChecked] as const;
 const resolvedDefaultValues = await resolveInstructionDataDefaultValues({
     accountsInput: { mint },
     dataInput: { amount: 42n },
     fetchAccounts,
-    path: [root, root.program, transferChecked],
+    path,
 });
 const bytes = getNodeValueCodec(path, { resolvedDefaultValues }).encode({ amount: 42n });
 ```
@@ -210,7 +211,7 @@ import type { TransferAccounts, TransferInstructionDataArgs } from './generated/
 const address = await resolveInstructionAccountAddress<TransferAccounts, TransferInstructionDataArgs>({
     accountsInput: { destination, source },
     dataInput: { amount: 1_000_000_000n },
-    path: [root, root.program, transferChecked],
+    path: [root, root.program, transfer, destinationAccount],
 });
 ```
 

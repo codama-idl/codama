@@ -100,33 +100,20 @@ Default values injected from account data cannot be evaluated while encoding: re
 Resolve them before every encoding: when no data default needs resolving, `resolveInstructionDataDefaultValues` returns an empty map and fetches nothing. `fetchAccounts` is only needed when `readsAccountData(path)` is `true`. `createInstructionsBuilder` does all of this for you.
 
 ```ts
-import {
-    getBatchedFetchAccounts,
-    readsAccountData,
-    resolveInstructionDataDefaultValues,
-} from '@codama/dynamic-address-resolution';
+import { getBatchedFetchAccounts, resolveInstructionDataDefaultValues } from '@codama/dynamic-address-resolution';
 import { createAccountMetas, encodeInstructionData } from '@codama/dynamic-instructions';
 
 const path = [root, root.program, transferChecked] as const;
 const accountsInput = { authority, destination, mint, source };
 const dataInput = { amount: 42n };
 
-// One batch and cache for the data and the accounts, only when the instruction may read account data
-const batchedFetchAccounts = readsAccountData(path) ? getBatchedFetchAccounts(fetchAccounts) : undefined;
-
-const resolvedDefaultValues = await resolveInstructionDataDefaultValues({
-    accountsInput,
-    dataInput,
-    fetchAccounts: batchedFetchAccounts,
-    path,
-});
+// One batch and cache for the data and the accounts, resolved in parallel
+const batchedFetchAccounts = getBatchedFetchAccounts(fetchAccounts);
+const [resolvedDefaultValues, accounts] = await Promise.all([
+    resolveInstructionDataDefaultValues({ accountsInput, dataInput, fetchAccounts: batchedFetchAccounts, path }),
+    createAccountMetas({ accounts: accountsInput, data: dataInput, fetchAccounts: batchedFetchAccounts, path }),
+]);
 const data = encodeInstructionData(path, dataInput, { resolvedDefaultValues });
-const accounts = await createAccountMetas({
-    accounts: accountsInput,
-    data: dataInput,
-    fetchAccounts: batchedFetchAccounts,
-    path,
-});
 ```
 
 ### `createAccountMetas({ path, accounts?, data?, fetchAccounts?, signers? })`
