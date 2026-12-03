@@ -1,5 +1,17 @@
 # @codama/nodes-from-anchor
 
+## 1.5.7
+
+### Patch Changes
+
+- [#1292](https://github.com/codama-idl/codama/pull/1292) [`c079fa1`](https://github.com/codama-idl/codama/commit/c079fa13fb060d75a0d30a9993a3af652036e593) Thanks [@KhomDev](https://github.com/KhomDev)! - Unwrap Anchor type aliases (`{ kind: 'type', alias }`) instead of throwing `CODAMA_ERROR__ANCHOR__UNRECOGNIZED_IDL_TYPE`.
+
+- [#1300](https://github.com/codama-idl/codama/pull/1300) [`886b365`](https://github.com/codama-idl/codama/commit/886b36557058d48ff6a20aa0c24c70888a57df93) Thanks [@lorisleiva](https://github.com/lorisleiva)! - Remove the quotes Anchor keeps around string constants, e.g. `pub const SEED: &str = "anchor";` now gives the value `anchor` instead of `"anchor"`.
+- Updated dependencies []:
+  - @codama/errors@1.11.1
+  - @codama/nodes@1.11.1
+  - @codama/visitors@1.11.1
+
 ## 1.5.6
 
 ### Patch Changes
