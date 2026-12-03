@@ -58,7 +58,7 @@ export async function createAccountMeta<
             });
 
             // Optional accounts resolved via "programId" optionalAccountStrategy get the program address,
-            // which cannot be writable on-chain — downgrade to readonly.
+            // which can neither be writable nor sign on-chain — downgrade to readonly.
             // E.g. PMP's setData instruction `buffer` account. (isWritable, isOptional and "programId" strategy).
             // But when buffer is null it resolves to the program address which cannot be writable, hence must be downgraded to readonly.
             const accountAddressInput = accountsInput?.[ixAccountNode.name];
@@ -68,7 +68,7 @@ export async function createAccountMeta<
                 !isAccountProvided &&
                 ixNode.optionalAccountStrategy === 'programId' &&
                 finalAddress === programAddress
-                    ? getReadonlyAccountRole(ixAccountNode, signers)
+                    ? AccountRole.READONLY
                     : getAccountRole(ixAccountNode, signers);
 
             return {
@@ -158,11 +158,6 @@ function getAccountRole(acc: InstructionAccountNode, signers: string[] | undefin
         return AccountRole.READONLY_SIGNER;
     }
     return AccountRole.READONLY;
-}
-
-function getReadonlyAccountRole(acc: InstructionAccountNode, signers: string[] | undefined): AccountRole {
-    const isSigner = isSignerAccount(acc, signers ?? []);
-    return isSigner ? AccountRole.READONLY_SIGNER : AccountRole.READONLY;
 }
 
 function isSignerAccount(acc: InstructionAccountNode, signers: string[]) {
