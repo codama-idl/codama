@@ -1,6 +1,6 @@
 {
     "name": "@codama/dynamic-address-resolution",
-    "version": "2.0.0-rc.1",
+    "version": "2.0.0-rc.2",
     "description": "Address resolution functionality for instruction accounts in Codama IDLs",
     "keywords": [
         "address-resolution",
