@@ -142,10 +142,10 @@ This visitor fills any missing `PdaSeedValueNodes` from `PdaValueNodes` using th
 
 It also requires a [`LinkableDictionary`](../visitors-core/README.md#linkabledictionary) to resolve any link nodes and an optional `strictMode` boolean to throw an error if seeds are still missing after the visitor has run.
 
-Note that this visitor is mainly used for internal purposes.
+Note that this visitor is mainly used for internal purposes. It visits an `InstructionInputValueNode`, such as the default value of an account of that instruction, rather than a `RootNode`, so use it with `visit` instead of `codama.update`.
 
 ```ts
-codama.update(fillDefaultPdaSeedValuesVisitor(instructionPath, linkables, strictMode));
+const filledDefaultValue = visit(defaultValue, fillDefaultPdaSeedValuesVisitor(instructionPath, linkables, strictMode));
 ```
 
 ### `flattenInstructionDataVisitor`
