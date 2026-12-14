@@ -36,11 +36,11 @@ The `Codama` interface wraps a `RootNode` and offers some helper methods to work
 
 ```ts
 export interface Codama {
-    accept<T>(visitor: Visitor<T>): T;
+    accept<T>(visitor: Visitor<T, 'rootNode'>): T;
     clone(): Codama;
     getJson(): string;
     getRoot(): RootNode;
-    update(visitor: Visitor<Node | null>): void;
+    update(visitor: Visitor<Node | null, 'rootNode'>): void;
 }
 ```
 
@@ -57,12 +57,12 @@ The `update` function also accepts a visitor, but it uses the return value of th
 // Delete account nodes named "mint".
 codama.update(deleteNodesVisitor(['[accountNode]mint']));
 
-// Transform all number nodes into u64 number nodes.
+// Transform all integer nodes into u64 integer nodes.
 codama.update(
     bottomUpTransformerVisitor([
         {
-            select: '[numberTypeNode]',
-            transform: () => numberTypeNode(u64),
+            select: '[integerTypeNode]',
+            transform: () => integerTypeNode('u64'),
         },
     ]),
 );
