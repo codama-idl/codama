@@ -1,5 +1,9 @@
 # @codama/node-types
 
+## 2.0.0-rc.2
+
+No changes in this release.
+
 ## 2.0.0-rc.1
 
 ### Patch Changes

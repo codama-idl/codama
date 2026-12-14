@@ -1,6 +1,6 @@
 {
     "name": "@codama/errors",
-    "version": "2.0.0-rc.1",
+    "version": "2.0.0-rc.2",
     "description": "Error management for Codama",
     "keywords": [
         "framework",

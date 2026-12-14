@@ -1,5 +1,16 @@
 # @codama/visitors
 
+## 2.0.0-rc.2
+
+### Patch Changes
+
+- [#1309](https://github.com/codama-idl/codama/pull/1309) [`32efce1`](https://github.com/codama-idl/codama/commit/32efce1853db2e4ac7fe670f325332b0e3c562c8) Thanks [@Mursha3](https://github.com/Mursha3)! - Fix two README examples that fail on 2.0. The `codama` README now transforms `integerTypeNode`s, since `numberTypeNode` no longer exists, and its `Codama` interface shows the `'rootNode'` key that `accept` and `update` require. The `@codama/visitors` README now applies `fillDefaultPdaSeedValuesVisitor` to an instruction input value with `visit`, since `codama.update` throws with it.
+- Updated dependencies []:
+  - @codama/errors@2.0.0-rc.2
+  - @codama/fragments@2.0.0-rc.2
+  - @codama/nodes@2.0.0-rc.2
+  - @codama/visitors-core@2.0.0-rc.2
+
 ## 2.0.0-rc.1
 
 ### Patch Changes
