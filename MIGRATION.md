@@ -49,8 +49,8 @@ Identifiers keep their v1 spelling, except for dashes, which become underscores 
 
 **3. Update your visitors.** If your configuration or scripts customise the IDL with visitors, these are the changes you are most likely to hit:
 
-- Nodes have an `identifier` instead of a `name`, so renames use `identifier`.
-- Identifiers keep the casing of the IDL and visitors match them exactly. This mostly affects Anchor IDLs, whose identifiers used to be camelCased: target `transfer_tokens`, not `transferTokens`. Unknown keys now throw rather than being silently ignored, so typos are easy to spot.
+- Nodes have an `identifier` instead of a `name`, so renames use `identifier`. Leftover update keys such as `name` or `arguments` now throw, so these are easy to spot.
+- Identifiers keep the casing of the IDL and visitors match them exactly. This mostly affects Anchor IDLs, whose identifiers used to be camelCased: target `transfer_tokens`, not `transferTokens`. Watch out: a selector that matches nothing is still silently ignored, so after switching casing, check that your updates still apply, e.g. by looking at the diff of your regenerated client.
 - Instruction arguments are now the instruction `data`, numbers are split into integers and floats, and integer values are strings.
 
 ```ts
@@ -151,7 +151,7 @@ snakeCase('getURL'); // 'get_url'
 
 Visitors now match identifiers exactly, without camelCasing them first. This applies to the keys and selectors of every visitor of `@codama/visitors` (update visitors, `addPdasVisitor`, `flattenStructVisitor`, `setStructDefaultValuesVisitor`, `setInstructionAccountDefaultValuesVisitor`, `unwrapDefinedTypesVisitor`…) and to node selectors such as `[instructionAccountNode]mint_authority`.
 
-The update visitors rename with `identifier` and update instruction `data` by path. They also throw on unknown keys (`CODAMA_ERROR__VISITORS__UNRECOGNIZED_UPDATE_KEYS`) or missing targets instead of silently ignoring them, so typos no longer go unnoticed. On the bright side, renames now repoint every reference to the renamed node, including links, contextual values and paths.
+The update visitors rename with `identifier` and update instruction `data` by path. They also throw on unknown update keys (`CODAMA_ERROR__VISITORS__UNRECOGNIZED_UPDATE_KEYS`) and on accounts, fields or members that don't exist, e.g. `CODAMA_ERROR__VISITORS__INSTRUCTION_ACCOUNT_NOT_FOUND`. A selector that matches no node, however, is still silently ignored, so make sure your updates still apply after switching casing. On the bright side, renames now repoint every reference to the renamed node, including links, contextual values and paths.
 
 ```ts
 // 1.x
@@ -196,7 +196,8 @@ Note that data defaults must now be value nodes. Contextual defaults such as `ac
 A few other behaviour changes are worth checking in your scripts:
 
 - `createSubInstructionsFromEnumDataVisitor` names sub-instructions `${instruction}_${variant}` without changing their casing.
-- `flattenInstructionDataVisitor` and `setAccountDiscriminatorFromFieldVisitor` only change inline structs: run `unwrapInstructionDataDefinedTypesVisitor` first for linked data.
+- `flattenInstructionDataVisitor` only changes inline structs and skips instructions whose `data` links to a defined type: run `unwrapInstructionDataDefinedTypesVisitor` first.
+- `setAccountDiscriminatorFromFieldVisitor` throws `CODAMA_ERROR__UNEXPECTED_NODE_KIND` on accounts whose `data` links to a defined type: run `unwrapDefinedTypesVisitor` on that type first.
 - `flattenStruct`, `flattenStructVisitor` and `addPdasVisitor` throw when two resulting identifiers share a camelCase form.
 
 ### Custom visitors and node paths
@@ -324,7 +325,7 @@ const client = createProgramClient(v1Idl);
 client.methods.transfer({ amount, multiSigners: [a, b] }).accounts({ source, owner });
 
 // 2.0
-const client = createProgramClient(upgrade(v1Idl));
+const client = createProgramClient(upgradeFromJson(v1Idl)); // Or upgrade(v1Root) for a parsed RootNode.
 client.methods.transfer({ amount }).accounts({ source, owner, multiSigners: [a, b] });
 ```
 
@@ -339,7 +340,7 @@ client.methods.transfer({ amount }).accounts({ source, owner, multiSigners: [a, 
 | `@codama/dynamic-address-resolution` | `resolveInstructionAccountAddress({ root, ixNode, ixAccountNode, argumentsInput, … })`     | `resolveInstructionAccountAddress({ path, accountsInput, dataInput })`                                                 |
 | `@codama/dynamic-address-resolution` | `resolveStandalonePda(root, pdaNode, seeds)`                                               | `resolveStandalonePda({ path, seedsInput, programId })`                                                                |
 | `@codama/dynamic-address-resolution` | `toAddressOrThrow(value, 'mint')`                                                          | `toAddressOrThrow(value, [root, program, instruction, mint])`                                                          |
-| `@codama/dynamic-address-resolution` | `codamaTypeToTS(type, definedTypes)`, `getResolutionRefs(ix, definedTypes)`                | `codamaTypeToTS(path)`, `getResolutionRefs(path)`                                                                      |
+| `@codama/dynamic-address-resolution` | `codamaTypeToTS(type, definedTypes)`, `getResolutionRefs(ix, definedTypes)`                | `codamaTypeToTS(path)`, `getResolutionRefs(path)` from `/codegen`                                                      |
 | `@codama/dynamic-codecs`             | `getNodeCodec`, `getNodeCodecVisitor`                                                      | `getNodeValueCodec`, `getNodeValueCodecVisitor`                                                                        |
 | `@codama/dynamic-parsers`            | `parsed.data`, `parsed.accounts[0].name`                                                   | `parsed.value`, `parsed.accounts[0].identifier`                                                                        |
 
