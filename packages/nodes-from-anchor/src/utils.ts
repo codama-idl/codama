@@ -76,6 +76,15 @@ function canonicalFloat(valueString: string): string | undefined {
     return `${sign}${integerPart}${fractionPart ? `.${fractionPart}` : ''}`;
 }
 
+/**
+ * Legacy Anchor IDLs keep the Rust source of number constants, e.g. `1_000_000` or `- 5`.
+ * This removes the separators and spaces of such literals and leaves anything else as it is.
+ */
+function stripRustNumberFormatting(valueString: string): string {
+    const isNumberLiteral = /^-?\s*\d[\d_]*(\.\d[\d_]*)?$/.test(valueString);
+    return isNumberLiteral ? valueString.replace(/[\s_]/g, '') : valueString;
+}
+
 export function parseConstantValue(valueString: string, type: TypeNode): { type: TypeNode; value: ValueNode } {
     const stringFallback = { type: stringTypeNode('utf8'), value: stringValueNode(valueString) };
 
@@ -87,12 +96,13 @@ export function parseConstantValue(valueString: string, type: TypeNode): { type:
 
     if (isNode(type, 'integerTypeNode')) {
         // Integers are kept as strings, so 64- and 128-bit values stay lossless.
-        if (!/^-?\d+$/.test(valueString)) return stringFallback;
-        return { type, value: integerValueNode(BigInt(valueString).toString()) };
+        const integer = stripRustNumberFormatting(valueString);
+        if (!/^-?\d+$/.test(integer)) return stringFallback;
+        return { type, value: integerValueNode(BigInt(integer).toString()) };
     }
 
     if (isNode(type, 'floatTypeNode')) {
-        const canonical = canonicalFloat(valueString);
+        const canonical = canonicalFloat(stripRustNumberFormatting(valueString));
         return canonical === undefined ? stringFallback : { type, value: floatValueNode(canonical) };
     }
 
