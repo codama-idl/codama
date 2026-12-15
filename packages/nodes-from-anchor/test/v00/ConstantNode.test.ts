@@ -62,6 +62,18 @@ test('it parses constant with float type and value', () => {
     expect(node).toEqual(constantNode('ratio', floatTypeNode('f64'), floatValueNode('1.5')));
 });
 
+test('it parses number constants kept as Rust source', () => {
+    // When we convert number constants with digit separators and a spaced minus sign.
+    const separators = constantNodeFromAnchorV00({ name: 'FEE_PRECISION', type: 'u64', value: '1_000_000_000' });
+    const negative = constantNodeFromAnchorV00({ name: 'MIN_BIN_ID', type: 'i32', value: '- 443636' });
+    const float = constantNodeFromAnchorV00({ name: 'RATIO', type: 'f64', value: '- 1_000.5' });
+
+    // Then we expect number constants.
+    expect(separators).toEqual(constantNode('FEE_PRECISION', integerTypeNode('u64'), integerValueNode('1000000000')));
+    expect(negative).toEqual(constantNode('MIN_BIN_ID', integerTypeNode('i32'), integerValueNode('-443636')));
+    expect(float).toEqual(constantNode('RATIO', floatTypeNode('f64'), floatValueNode('-1000.5')));
+});
+
 test('it parses constant with bytes type and value', () => {
     // When we convert a bytes constant.
     const node = constantNodeFromAnchorV00({

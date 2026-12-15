@@ -157,6 +157,15 @@ test('it normalises integer constants', () => {
     expect(node).toEqual(constantNode('padded', integerTypeNode('u8'), integerValueNode('7')));
 });
 
+test('it parses number constants converted from a legacy IDL', () => {
+    // `anchor idl convert` copies the Rust source of legacy constants.
+    const separators = constantNodeFromAnchorV01({ name: 'MIN_BASE_FEE', type: 'u128', value: '100_000' }, generics);
+    const negative = constantNodeFromAnchorV01({ name: 'MIN_BIN_ID', type: 'i32', value: '- 443636' }, generics);
+
+    expect(separators).toEqual(constantNode('MIN_BASE_FEE', integerTypeNode('u128'), integerValueNode('100000')));
+    expect(negative).toEqual(constantNode('MIN_BIN_ID', integerTypeNode('i32'), integerValueNode('-443636')));
+});
+
 test('it falls back to string for non-integer values of integer constants', () => {
     const node = constantNodeFromAnchorV01({ name: 'expr', type: 'u64', value: '10 * 1000' }, generics);
 
