@@ -304,8 +304,8 @@ importers:
         specifier: workspace:*
         version: link:../visitors
       '@noble/hashes':
-        specifier: ^2.5.0
-        version: 2.5.0
+        specifier: ^2.5.1
+        version: 2.5.1
       '@solana/codecs':
         specifier: ^8.6.0
         version: 8.6.0(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.0.2)
@@ -849,8 +849,8 @@ packages:
   '@metaplex-foundation/mpl-token-metadata-kit@0.0.3':
     resolution: {integrity: sha512-mvO8Z+1U7jN6TU6cgvCmGsBQ0QN+Ibq9achBLlimgritWQ6ihA6BNTwOqZuvxnZ5hQc9hNW9b47ua1HY2shNDg==}
 
-  '@noble/hashes@2.5.0':
-    resolution: {integrity: sha512-SJV8dKyHXdSX3YveupF9LGoP5fzCZVsB0uC9m30zc0b3/K6yElQq4VKAaCnw06yr2/sznoE7FrBBFRVtiUi7nA==}
+  '@noble/hashes@2.5.1':
+    resolution: {integrity: sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g==}
     engines: {node: '>= 20.19.0'}
 
   '@oxfmt/binding-android-arm-eabi@0.71.0':
@@ -2837,8 +2837,8 @@ packages:
     resolution: {integrity: sha512-LA4ZjwlnUblHVgq0oBF3Jl/6h/Nvs5fzBLwdEF4nuxnFdsfajde4WfxtJr3CaiH+F6ewcIB/q4jQ4UzPyid+CQ==}
     hasBin: true
 
-  node-releases@2.0.69:
-    resolution: {integrity: sha512-d5F42lBs2joQkGNrIMVwWvM9wfSqvU/a3Lg+1GJMbNhflgOE6riYjwjkfCyNzNpvblWPeLIUn5Z78Rx6mAGXBg==}
+  node-releases@2.0.70:
+    resolution: {integrity: sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==}
     engines: {node: '>=18'}
 
   object-assign@4.1.1:
@@ -3616,7 +3616,7 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@noble/hashes@2.5.0': {}
+  '@noble/hashes@2.5.1': {}
 
   '@oxfmt/binding-android-arm-eabi@0.71.0':
     optional: true
@@ -5088,7 +5088,7 @@ snapshots:
     dependencies:
       caniuse-lite: 1.0.30001835
       electron-to-chromium: 1.5.513
-      node-releases: 2.0.69
+      node-releases: 2.0.70
       update-browserslist-db: 1.4.0(browserslist@4.25.4)
 
   buffer-image-size@0.6.4:
@@ -5502,7 +5502,7 @@ snapshots:
   node-gyp-build@4.8.4:
     optional: true
 
-  node-releases@2.0.69: {}
+  node-releases@2.0.70: {}
 
   object-assign@4.1.1: {}
 
