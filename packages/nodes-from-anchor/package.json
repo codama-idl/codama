@@ -55,7 +55,7 @@
         "@codama/nodes": "workspace:*",
         "@codama/visitors": "workspace:*",
         "@noble/hashes": "^2.5.1",
-        "@solana/codecs": "^8.6.0"
+        "@solana/codecs": "^8.7.0"
     },
     "browserslist": [
         "supports bigint and not dead",
