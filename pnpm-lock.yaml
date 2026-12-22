@@ -150,8 +150,8 @@ importers:
         specifier: ^0.0.3
         version: 0.0.3(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.0.6)
       '@solana-program/program-metadata':
-        specifier: ^0.11.0
-        version: 0.11.0(@solana/kit@8.7.0(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.0.6))
+        specifier: ^0.11.1
+        version: 0.11.1(@solana/kit@8.7.0(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.0.6))
       '@solana-program/token':
         specifier: 0.19.0
         version: 0.19.0(@solana/kit@8.7.0(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.0.6))
@@ -1379,8 +1379,8 @@ packages:
       oxlint:
         optional: true
 
-  '@solana-program/program-metadata@0.11.0':
-    resolution: {integrity: sha512-0iK5yRqGP+IeJPrSBceB4sGNPD/sUiG8vj9C3qLZJO7jCx/1p0aFvEwrekwa3bTrhQGB1NCmq2UrlUMg/G2NPQ==}
+  '@solana-program/program-metadata@0.11.1':
+    resolution: {integrity: sha512-Dir06Iha87E08kXPfAWRciM9punN4FYZ47zJ1CgfYD4pZJWyhiXoD83b3H2RgXWyMjApNtAlAHCJlCwKpkv3wQ==}
     hasBin: true
     peerDependencies:
       '@solana/kit': ^8.5.0
@@ -3914,7 +3914,7 @@ snapshots:
       oxfmt: 0.71.0
       oxlint: 1.86.0(oxlint-tsgolint@7.0.2003)
 
-  '@solana-program/program-metadata@0.11.0(@solana/kit@8.7.0(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.0.6))':
+  '@solana-program/program-metadata@0.11.1(@solana/kit@8.7.0(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.0.6))':
     dependencies:
       '@solana-program/system': 0.16.0(@solana/kit@8.7.0(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.0.6))
       '@solana/kit': 8.7.0(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.0.6)
