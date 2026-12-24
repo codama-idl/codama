@@ -1,4 +1,4 @@
-import { isPublicKeyLike } from '@codama/dynamic-address-resolution';
+import { hasEncodableDefaultValue, isPublicKeyLike } from '@codama/dynamic-address-resolution';
 import { isAddress } from '@solana/addresses';
 import { getUtf8Encoder } from '@solana/codecs';
 import type {
@@ -19,6 +19,7 @@ import {
     intersection,
     number,
     object,
+    optional,
     size,
     string,
     Struct,
@@ -56,11 +57,13 @@ export function createIxArgumentsValidator(
         if (!argumentNode.type) {
             throw new Error(`Argument ${argumentNode.name} of instruction ${ixNodeName} does not have a type`);
         }
-        acc[argumentNode.name] = createValidatorForTypeNode(
+        const validator = createValidatorForTypeNode(
             `${ixNodeName}_${argumentNode.name}_${index}`,
             argumentNode.type,
             definedTypes,
         );
+        // Arguments with a default value may be omitted, in which case their default value is encoded.
+        acc[argumentNode.name] = hasEncodableDefaultValue(argumentNode) ? optional(validator) : validator;
         return acc;
     }, {});
     return object(shape) as StructUnknown;

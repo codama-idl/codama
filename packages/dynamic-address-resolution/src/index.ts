@@ -6,6 +6,7 @@ export {
     createCodecInputTransformer,
     createDefaultValueEncoderVisitor,
     DEFAULT_VALUE_ENCODER_SUPPORTED_NODE_KINDS,
+    hasEncodableDefaultValue,
 } from './visitors';
 
 // Helpers
