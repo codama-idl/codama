@@ -1,4 +1,4 @@
-import { numberTypeNode } from '@codama/nodes';
+import { numberTypeNode, sizePrefixTypeNode, stringTypeNode } from '@codama/nodes';
 import { expect, test } from 'vitest';
 
 import { getNodeCodec } from '../../src';
@@ -82,4 +82,38 @@ test('shortU16', () => {
     expect(codec.decode(hex('2a'))).toBe(42);
     expect(codec.encode(128)).toStrictEqual(hex('8001'));
     expect(codec.decode(hex('8001'))).toBe(128);
+});
+
+test('big-endian', () => {
+    const u16 = getNodeCodec([numberTypeNode('u16', 'be')]);
+    expect(u16.encode(42)).toStrictEqual(hex('002a'));
+    expect(u16.decode(hex('002a'))).toBe(42);
+
+    const u64 = getNodeCodec([numberTypeNode('u64', 'be')]);
+    expect(u64.encode(42)).toStrictEqual(hex('000000000000002a'));
+    expect(u64.decode(hex('000000000000002a'))).toBe(42n);
+
+    const i64 = getNodeCodec([numberTypeNode('i64', 'be')]);
+    expect(i64.encode(-42)).toStrictEqual(hex('ffffffffffffffd6'));
+    expect(i64.decode(hex('ffffffffffffffd6'))).toBe(-42n);
+
+    const f32 = getNodeCodec([numberTypeNode('f32', 'be')]);
+    expect(f32.encode(1.5)).toStrictEqual(hex('3fc00000'));
+    expect(f32.decode(hex('3fc00000'))).toBe(1.5);
+});
+
+test('big-endian single-byte and variable-size formats', () => {
+    const u8 = getNodeCodec([numberTypeNode('u8', 'be')]);
+    expect(u8.encode(42)).toStrictEqual(hex('2a'));
+    expect(u8.decode(hex('2a'))).toBe(42);
+
+    const shortU16 = getNodeCodec([numberTypeNode('shortU16', 'be')]);
+    expect(shortU16.encode(128)).toStrictEqual(hex('8001'));
+    expect(shortU16.decode(hex('8001'))).toBe(128);
+});
+
+test('big-endian size prefix', () => {
+    const codec = getNodeCodec([sizePrefixTypeNode(stringTypeNode('utf8'), numberTypeNode('u32', 'be'))]);
+    expect(codec.encode('Hi')).toStrictEqual(hex('000000024869'));
+    expect(codec.decode(hex('000000024869'))).toBe('Hi');
 });
