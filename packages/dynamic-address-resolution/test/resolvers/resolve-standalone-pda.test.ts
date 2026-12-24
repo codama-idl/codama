@@ -1,5 +1,5 @@
 import { address, getAddressEncoder, getProgramDerivedAddress } from '@solana/addresses';
-import { getU32Encoder, getUtf8Codec } from '@solana/codecs';
+import { getU32Encoder, getU64Encoder, getUtf8Codec } from '@solana/codecs';
 import {
     constantPdaSeedNode,
     mapValueNode,
@@ -48,6 +48,21 @@ describe('resolveStandalonePda', () => {
                 new Uint8Array([7]),
                 getAddressEncoder().encode(extraKey),
             ],
+        });
+
+        const result = await resolveStandalonePda(makeRoot(), pda);
+        expect(result).toEqual(expected);
+    });
+
+    test('should encode constant number seeds with their declared type', async () => {
+        const pda = pdaNode({
+            name: 'versioned',
+            seeds: [constantPdaSeedNode(numberTypeNode('u64'), numberValueNode(1))],
+        });
+
+        const expected = await getProgramDerivedAddress({
+            programAddress: PROGRAM_ADDRESS,
+            seeds: [getU64Encoder().encode(1)],
         });
 
         const result = await resolveStandalonePda(makeRoot(), pda);
