@@ -166,6 +166,10 @@ if (isAddressConvertible(input)) {
 }
 ```
 
+#### `hasEncodableDefaultValue(argumentNode)`
+
+Returns `true` if the default value of an instruction argument can be encoded by `createDefaultValueEncoderVisitor`, in which case the argument may be left out.
+
 #### Constants
 
 - `OPTIONAL_NODE_KINDS` — type-node kinds treated as optional.

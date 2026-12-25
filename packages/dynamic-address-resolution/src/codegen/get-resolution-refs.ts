@@ -1,6 +1,7 @@
 import { type InstructionNode, pascalCase } from 'codama';
 
 import { OPTIONAL_NODE_KINDS } from '../shared/nodes';
+import { hasEncodableDefaultValue } from '../visitors/default-value-encoder';
 import { collectResolverNames } from './collect-resolver-names';
 
 /**
@@ -41,7 +42,9 @@ export function getResolutionRefs(ix: InstructionNode): ResolutionRefs {
     const args = (ix.arguments ?? []).filter(arg => arg.defaultValueStrategy !== 'omitted');
     const remainingAccountArgs = (ix.remainingAccounts ?? []).filter(ra => ra.value.kind === 'argumentValueNode');
     const hasArgs = args.length > 0 || remainingAccountArgs.length > 0;
-    const hasRequiredArgs = args.some(arg => !OPTIONAL_NODE_KINDS.includes(arg.type.kind));
+    const hasRequiredArgs = args.some(
+        arg => !OPTIONAL_NODE_KINDS.includes(arg.type.kind) && !hasEncodableDefaultValue(arg),
+    );
     const hasRequiredRemainingAccounts = remainingAccountArgs.some(ra => !ra.isOptional);
 
     const hasResolvers = collectResolverNames(ix).size > 0;

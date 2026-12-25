@@ -1,6 +1,10 @@
 export { createAccountDefaultValueVisitor } from './account-default-value';
 export { createConditionNodeValueVisitor } from './condition-node-value';
-export { createDefaultValueEncoderVisitor, DEFAULT_VALUE_ENCODER_SUPPORTED_NODE_KINDS } from './default-value-encoder';
+export {
+    createDefaultValueEncoderVisitor,
+    DEFAULT_VALUE_ENCODER_SUPPORTED_NODE_KINDS,
+    hasEncodableDefaultValue,
+} from './default-value-encoder';
 export {
     createPdaSeedValueVisitor,
     createConstantPdaSeedValueVisitor,

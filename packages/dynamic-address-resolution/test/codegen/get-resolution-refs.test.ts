@@ -1,6 +1,7 @@
 import {
     argumentValueNode,
     booleanTypeNode,
+    booleanValueNode,
     instructionAccountNode,
     instructionArgumentNode,
     instructionNode,
@@ -80,6 +81,39 @@ describe('getResolutionRefs', () => {
         const refs = getResolutionRefs(ix);
         expect(refs.hasArgs).toBe(true);
         expect(refs.hasRequiredArgs).toBe(false);
+    });
+
+    test('should report hasRequiredArgs false when every argument has a default value', () => {
+        const ix = instructionNode({
+            accounts: [],
+            arguments: [
+                instructionArgumentNode({
+                    defaultValue: booleanValueNode(false),
+                    name: 'flag',
+                    type: booleanTypeNode(),
+                }),
+            ],
+            name: 'setFlag',
+        });
+        const refs = getResolutionRefs(ix);
+        expect(refs.hasArgs).toBe(true);
+        expect(refs.hasRequiredArgs).toBe(false);
+    });
+
+    test('should report hasRequiredArgs true when a default value cannot be encoded', () => {
+        const ix = instructionNode({
+            accounts: [],
+            arguments: [
+                instructionArgumentNode({
+                    defaultValue: argumentValueNode('other'),
+                    name: 'flag',
+                    type: booleanTypeNode(),
+                }),
+            ],
+            name: 'setFlag',
+        });
+        const refs = getResolutionRefs(ix);
+        expect(refs.hasRequiredArgs).toBe(true);
     });
 
     test('should report hasRequiredRemainingAccounts based on the remaining-account argument isOptional flag', () => {
