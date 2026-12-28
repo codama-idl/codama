@@ -150,8 +150,8 @@ importers:
         specifier: ^0.0.3
         version: 0.0.3(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.0.6)
       '@solana-program/program-metadata':
-        specifier: ^0.11.1
-        version: 0.11.1(@solana/kit@8.7.0(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.0.6))
+        specifier: ^0.11.2
+        version: 0.11.2(@solana/kit@8.7.0(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.0.6))
       '@solana-program/token':
         specifier: 0.19.0
         version: 0.19.0(@solana/kit@8.7.0(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.0.6))
@@ -1379,8 +1379,8 @@ packages:
       oxlint:
         optional: true
 
-  '@solana-program/program-metadata@0.11.1':
-    resolution: {integrity: sha512-Dir06Iha87E08kXPfAWRciM9punN4FYZ47zJ1CgfYD4pZJWyhiXoD83b3H2RgXWyMjApNtAlAHCJlCwKpkv3wQ==}
+  '@solana-program/program-metadata@0.11.2':
+    resolution: {integrity: sha512-uRjRxMYxtkcn31TSgLTQaAJvz7IWkXibGxFtCvixrEkSVdRbY31yzOs77X7QJcIb9uWnziBRxcH0YFm8MV65mw==}
     hasBin: true
     peerDependencies:
       '@solana/kit': ^8.5.0
@@ -2572,8 +2572,8 @@ packages:
   eastasianwidth@0.2.0:
     resolution: {integrity: sha512-I88TYZWc9XiYHRQ4/3c5rjjfgkjhLyW2luGIheGERbNQ6OY7yTybanSpDXZa8y7VUP9YmDcYa+eyq4ca7iLqWA==}
 
-  electron-to-chromium@1.5.514:
-    resolution: {integrity: sha512-RXFaN3odEsS5dAlmZ2k3HJ506RnVpTNBDobgViNgEQ5oz2OFAgOvB1DNgbdz/uff65MD5ngGKF8s3m3anj9uSw==}
+  electron-to-chromium@1.5.515:
+    resolution: {integrity: sha512-WF3ablRiaduQgpJUG2CaaZE/mE9KoJJoe7vbcZ8SgxD1eo3iSEANlgo7UOl34qFxhsFjxq+/9AISR3ySEnrdqw==}
 
   emoji-regex@8.0.0:
     resolution: {integrity: sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==}
@@ -2843,8 +2843,8 @@ packages:
     resolution: {integrity: sha512-LA4ZjwlnUblHVgq0oBF3Jl/6h/Nvs5fzBLwdEF4nuxnFdsfajde4WfxtJr3CaiH+F6ewcIB/q4jQ4UzPyid+CQ==}
     hasBin: true
 
-  node-releases@2.0.70:
-    resolution: {integrity: sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==}
+  node-releases@2.0.71:
+    resolution: {integrity: sha512-cStaBkGexA4a3nKGgUOEwSMTmRkRtj6KQGFAPpa/erYWTA72Hkc63mAP1pAC+TA96cdXdGbX5mKDojzdqRR1Kg==}
     engines: {node: '>=18'}
 
   object-assign@4.1.1:
@@ -3914,7 +3914,7 @@ snapshots:
       oxfmt: 0.71.0
       oxlint: 1.86.0(oxlint-tsgolint@7.0.2003)
 
-  '@solana-program/program-metadata@0.11.1(@solana/kit@8.7.0(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.0.6))':
+  '@solana-program/program-metadata@0.11.2(@solana/kit@8.7.0(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.0.6))':
     dependencies:
       '@solana-program/system': 0.16.0(@solana/kit@8.7.0(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.0.6))
       '@solana/kit': 8.7.0(bufferutil@4.1.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.0.6)
@@ -5096,8 +5096,8 @@ snapshots:
   browserslist@4.25.4:
     dependencies:
       caniuse-lite: 1.0.30001835
-      electron-to-chromium: 1.5.514
-      node-releases: 2.0.70
+      electron-to-chromium: 1.5.515
+      node-releases: 2.0.71
       update-browserslist-db: 1.4.1(browserslist@4.25.4)
 
   buffer-image-size@0.6.4:
@@ -5194,7 +5194,7 @@ snapshots:
 
   eastasianwidth@0.2.0: {}
 
-  electron-to-chromium@1.5.514: {}
+  electron-to-chromium@1.5.515: {}
 
   emoji-regex@8.0.0: {}
 
@@ -5511,7 +5511,7 @@ snapshots:
   node-gyp-build@4.8.4:
     optional: true
 
-  node-releases@2.0.70: {}
+  node-releases@2.0.71: {}
 
   object-assign@4.1.1: {}
 
