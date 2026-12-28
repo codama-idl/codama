@@ -1,7 +1,23 @@
 import { CodamaError } from '@codama/errors';
 import type { Address } from '@solana/addresses';
-import { address } from '@solana/addresses';
-import { instructionAccountNode, instructionNode, programIdValueNode, programNode, rootNode } from 'codama';
+import { address, getProgramDerivedAddress } from '@solana/addresses';
+import { getU64Encoder, getUtf8Encoder } from '@solana/codecs';
+import {
+    constantPdaSeedNode,
+    instructionAccountNode,
+    instructionNode,
+    numberTypeNode,
+    numberValueNode,
+    pdaNode,
+    pdaSeedValueNode,
+    pdaValueNode,
+    programIdValueNode,
+    programNode,
+    rootNode,
+    stringTypeNode,
+    stringValueNode,
+    variablePdaSeedNode,
+} from 'codama';
 import { describe, expect, expectTypeOf, test } from 'vitest';
 
 import type { ResolverFn } from '../../src';
@@ -55,6 +71,56 @@ describe('resolveInstructionAccountAddress', () => {
             root,
         });
         expect(result).toBe(addr);
+    });
+
+    test('should encode constant number seeds of a PDA default value with their declared type', async () => {
+        const configAccountNode = instructionAccountNode({
+            defaultValue: pdaValueNode(
+                pdaNode({
+                    name: 'config',
+                    seeds: [
+                        constantPdaSeedNode(stringTypeNode('utf8'), stringValueNode('config')),
+                        constantPdaSeedNode(numberTypeNode('u64'), numberValueNode(1)),
+                    ],
+                }),
+            ),
+            isOptional: false,
+            isSigner: false,
+            isWritable: false,
+            name: 'config',
+        });
+        const [expected] = await getProgramDerivedAddress({
+            programAddress,
+            seeds: [getUtf8Encoder().encode('config'), getU64Encoder().encode(1)],
+        });
+        const result = await resolveInstructionAccountAddress({
+            accountsInput: {},
+            ixAccountNode: configAccountNode,
+            ixNode: instructionNode({ accounts: [configAccountNode], name: 'testInstruction' }),
+            root,
+        });
+        expect(result).toBe(expected);
+    });
+
+    test('should encode number values given to variable seeds with the declared type of the seed', async () => {
+        const configAccountNode = instructionAccountNode({
+            defaultValue: pdaValueNode(
+                pdaNode({ name: 'config', seeds: [variablePdaSeedNode('version', numberTypeNode('u64'))] }),
+                [pdaSeedValueNode('version', numberValueNode(1))],
+            ),
+            isOptional: false,
+            isSigner: false,
+            isWritable: false,
+            name: 'config',
+        });
+        const [expected] = await getProgramDerivedAddress({ programAddress, seeds: [getU64Encoder().encode(1)] });
+        const result = await resolveInstructionAccountAddress({
+            accountsInput: {},
+            ixAccountNode: configAccountNode,
+            ixNode: instructionNode({ accounts: [configAccountNode], name: 'testInstruction' }),
+            root,
+        });
+        expect(result).toBe(expected);
     });
 
     test('should return the address when accountsInput contains a PublicKey-like object', async () => {

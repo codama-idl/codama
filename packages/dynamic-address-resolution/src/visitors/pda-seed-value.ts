@@ -58,12 +58,11 @@ type PdaSeedValueSupportedNodeKind = (typeof PDA_SEED_VALUE_SUPPORTED_NODE_KINDS
 
 export type ConstantPdaSeedValueVisitorContext = {
     programId: Address;
+    /** The declared type of the seed, used to encode number values, e.g. as a `u64`. */
+    seedTypeNode?: TypeNode;
 };
 
-export type PdaSeedValueVisitorContext = BaseResolutionContext &
-    ConstantPdaSeedValueVisitorContext & {
-        seedTypeNode?: TypeNode;
-    };
+export type PdaSeedValueVisitorContext = BaseResolutionContext & ConstantPdaSeedValueVisitorContext;
 
 /**
  * Visitor for resolving PdaSeedValueNode value to raw bytes.
@@ -79,7 +78,7 @@ export function createPdaSeedValueVisitor(
     const accountsInput = ctx.accountsInput ?? {};
     const argumentsInput = ctx.argumentsInput ?? {};
 
-    const base = createConstantPdaSeedValueVisitor({ programId });
+    const base = createConstantPdaSeedValueVisitor({ programId, seedTypeNode });
 
     const visitor: Visitor<Promise<ReadonlyUint8Array>, PdaSeedValueSupportedNodeKind> = extendVisitor(base, {
         visitAccountValue: async (node: AccountValueNode) => {
@@ -159,7 +158,7 @@ export const unexpectedPdaSeedNodeFallback = (node: Node): never => {
 export function createConstantPdaSeedValueVisitor(
     ctx: ConstantPdaSeedValueVisitorContext,
 ): Visitor<Promise<ReadonlyUint8Array>, PdaSeedValueSupportedNodeKind> {
-    const { programId } = ctx;
+    const { programId, seedTypeNode } = ctx;
 
     const visitor: Visitor<Promise<ReadonlyUint8Array>, PdaSeedValueSupportedNodeKind> = {
         // Throws error by default since constant seeds should not depend on accounts.
@@ -187,6 +186,10 @@ export function createConstantPdaSeedValueVisitor(
         visitNoneValue: async (_node: NoneValueNode) => await Promise.resolve(new Uint8Array(0)),
 
         visitNumberValue: async (node: NumberValueNode) => {
+            // Numbers are encoded with the declared type of the seed, e.g. 8 bytes for a `u64`.
+            if (isNode(seedTypeNode, 'numberTypeNode')) {
+                return await Promise.resolve(getNodeCodec([seedTypeNode]).encode(node.number));
+            }
             // Sanity check: a violation here indicates a malformed IDL, not a user input error.
             if (!Number.isInteger(node.number) || node.number < 0 || node.number > 0xff) {
                 throw new CodamaError(CODAMA_ERROR__DYNAMIC_CLIENT__INVARIANT_VIOLATION, {

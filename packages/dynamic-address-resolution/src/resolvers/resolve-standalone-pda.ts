@@ -56,7 +56,7 @@ function resolveStandaloneConstantSeed(
             node: seedNode,
         });
     }
-    return resolveConstantPdaSeedValue(seedNode.value, { programId: programAddress });
+    return resolveConstantPdaSeedValue(seedNode.value, { programId: programAddress, seedTypeNode: seedNode.type });
 }
 
 function resolveStandaloneVariableSeed(
