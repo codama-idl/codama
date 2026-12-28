@@ -3,6 +3,7 @@ import {
     createCodecInputTransformer,
     createDefaultValueEncoderVisitor,
     DEFAULT_VALUE_ENCODER_SUPPORTED_NODE_KINDS,
+    hasEncodableDefaultValue,
 } from '@codama/dynamic-address-resolution';
 import { getNodeCodec, type ReadonlyUint8Array } from '@codama/dynamic-codecs';
 import {
@@ -22,7 +23,7 @@ import { isOmittedArgument, isOptionalArgument } from './shared';
  * Encodes all instruction arguments into a single byte array.
  * Iterates over each InstructionArgumentNode and encodes based on its category:
  *
- * Omitted arguments use their default value.
+ * Omitted arguments use their default value, as do other arguments that are not provided.
  * Optional arguments are encoded as null.
  * Required arguments are transformed from user input and then encoded.
  */
@@ -34,8 +35,8 @@ export function encodeInstructionArguments<TArgs extends ArgumentsInput = Argume
     const chunks = (ix.arguments ?? []).map(ixArgumentNode => {
         const input = argumentsInput?.[ixArgumentNode.name];
         const nodeCodec = getNodeCodec([root, root.program, ix, ixArgumentNode]);
-        if (isOmittedArgument(ixArgumentNode)) {
-            return encodeOmittedArgument(ix, ixArgumentNode, nodeCodec);
+        if (isOmittedArgument(ixArgumentNode) || (input === undefined && hasEncodableDefaultValue(ixArgumentNode))) {
+            return encodeDefaultValue(ix, ixArgumentNode, nodeCodec);
         } else if (isOptionalArgument(ixArgumentNode, input)) {
             return encodeOptionalArgument(ix, ixArgumentNode, nodeCodec);
         } else {
@@ -46,7 +47,7 @@ export function encodeInstructionArguments<TArgs extends ArgumentsInput = Argume
     return mergeBytes(chunks.map(chunk => Uint8Array.from(chunk)));
 }
 
-function encodeOmittedArgument(
+function encodeDefaultValue(
     ix: InstructionNode,
     ixArgumentNode: NonNullable<InstructionNode['arguments']>[number],
     nodeCodec: Codec<unknown>,

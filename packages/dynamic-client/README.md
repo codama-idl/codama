@@ -163,7 +163,7 @@ Nested/dependent PDAs (where one PDA seed references another PDA) are resolved r
 
 ## Arguments
 
-Arguments with `defaultValueStrategy: 'omitted'` (e.g., discriminators) are auto-encoded and should not be provided.
+Arguments with `defaultValueStrategy: 'omitted'` (e.g., discriminators) are auto-encoded and should not be provided. Other arguments with a default value, such as `idempotent` in `removeTokenMetadataKey`, may be left out to use their default value.
 
 ## Error Handling
 

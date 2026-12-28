@@ -2,6 +2,8 @@ import { CodamaError } from '@codama/errors';
 import { getBase16Codec, getU32Encoder, getU64Encoder, mergeBytes } from '@solana/codecs';
 import type { InstructionNode } from 'codama';
 import {
+    booleanTypeNode,
+    booleanValueNode,
     bytesTypeNode,
     bytesValueNode,
     definedTypeLinkNode,
@@ -110,6 +112,35 @@ describe('encodeInstructionArguments', () => {
 
         // base64 is variant index 2
         expect(encoded).toEqual(new Uint8Array([2]));
+    });
+
+    test('should encode the default value of arguments that are not provided', () => {
+        const ix = instructionNode({
+            arguments: [
+                instructionArgumentNode({
+                    defaultValue: booleanValueNode(false),
+                    name: 'idempotent',
+                    type: booleanTypeNode(),
+                }),
+                instructionArgumentNode({
+                    defaultValue: numberValueNode(7),
+                    name: 'amount',
+                    type: numberTypeNode('u32'),
+                }),
+                instructionArgumentNode({
+                    defaultValue: numberValueNode(5),
+                    name: 'maybeAmount',
+                    type: optionTypeNode(numberTypeNode('u8')),
+                }),
+            ],
+            name: 'defaultArgs',
+        });
+        const root = makeRoot(ix);
+
+        expect(encodeInstructionArguments(root, ix, {})).toEqual(new Uint8Array([0, 7, 0, 0, 0, 1, 5]));
+        expect(encodeInstructionArguments(root, ix, { amount: 42, idempotent: true, maybeAmount: null })).toEqual(
+            new Uint8Array([1, 42, 0, 0, 0, 0]),
+        );
     });
 
     test('should throw ARGUMENT_MISSING for missing required argument', () => {

@@ -1,4 +1,9 @@
-import { type Extension, getMintDecoder, getMintSize } from '@solana-program/token-2022';
+import {
+    type Extension,
+    getMintDecoder,
+    getMintSize,
+    getRemoveTokenMetadataKeyInstructionDataEncoder,
+} from '@solana-program/token-2022';
 import type { Address } from '@solana/addresses';
 import { some } from '@solana/codecs';
 import { describe, expect, test } from 'vitest';
@@ -189,6 +194,25 @@ describe('Token 2022 Program: tokenMetadata', () => {
                 },
             ]),
         );
+    });
+
+    test('should default idempotent to false when omitted [removeTokenMetadataKey]', async () => {
+        const ctx = new SvmTestContext();
+        const metadata = await ctx.createAccount();
+        const updateAuthority = await ctx.createAccount();
+
+        const [withDefault, explicit] = await Promise.all([
+            token2022Client.methods
+                .removeTokenMetadataKey({ key: 'color' })
+                .accounts({ metadata, updateAuthority })
+                .instruction(),
+            token2022Client.methods
+                .removeTokenMetadataKey({ idempotent: false, key: 'color' })
+                .accounts({ metadata, updateAuthority })
+                .instruction(),
+        ]);
+        expect(withDefault.data).toEqual(explicit.data);
+        expect(withDefault.data).toEqual(getRemoveTokenMetadataKeyInstructionDataEncoder().encode({ key: 'color' }));
     });
 
     test('should update token metadata update authority [updateTokenMetadataUpdateAuthority]', async () => {

@@ -97,7 +97,7 @@ const accountMetas = await createAccountMeta<CreateItemAccounts, CreateItemArgs,
 
 ### `encodeInstructionArguments(root, ixNode, argumentsInput?)`
 
-Encodes instruction arguments into a `ReadonlyUint8Array` buffer according to the Codama schema. Auto-encodes arguments with `defaultValueStrategy: 'omitted'` (e.g. discriminators).
+Encodes instruction arguments into a `ReadonlyUint8Array` buffer according to the Codama schema. Auto-encodes arguments with `defaultValueStrategy: 'omitted'` (e.g. discriminators), as well as other arguments with a default value when they are not provided.
 
 **Untyped:**
 

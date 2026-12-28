@@ -1,6 +1,6 @@
 import type { ReadonlyUint8Array } from '@solana/codecs';
-import { pascalCase } from 'codama';
-import type { Visitor } from 'codama';
+import { isNode, pascalCase } from 'codama';
+import type { InstructionArgumentNode, Visitor } from 'codama';
 import type {
     BooleanValueNode,
     BytesValueNode,
@@ -21,6 +21,16 @@ export const DEFAULT_VALUE_ENCODER_SUPPORTED_NODE_KINDS = [
 ] as const;
 
 type DefaultValueEncoderSupportedNodeKind = (typeof DEFAULT_VALUE_ENCODER_SUPPORTED_NODE_KINDS)[number];
+
+/**
+ * Whether the default value of the argument can be encoded in its place when it is not provided,
+ * e.g. `booleanValueNode(false)` for the `idempotent` argument of `removeTokenMetadataKey`.
+ * Enum variants carrying data are excluded since only their discriminator would be encoded.
+ */
+export function hasEncodableDefaultValue(argument: InstructionArgumentNode): boolean {
+    if (isNode(argument.defaultValue, 'enumValueNode')) return !argument.defaultValue.value;
+    return isNode(argument.defaultValue, [...DEFAULT_VALUE_ENCODER_SUPPORTED_NODE_KINDS]);
+}
 
 /**
  * Visitor for encoding default (omitted) values for instruction arguments.

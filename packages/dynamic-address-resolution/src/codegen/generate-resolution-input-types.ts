@@ -1,6 +1,7 @@
 import { type DefinedTypeNode, type InstructionNode, type RootNode } from 'codama';
 
 import { OPTIONAL_NODE_KINDS } from '../shared/nodes';
+import { hasEncodableDefaultValue } from '../visitors/default-value-encoder';
 import { codamaTypeToTS } from './codama-type-to-ts';
 import { collectResolverNames } from './collect-resolver-names';
 import { getResolutionRefs } from './get-resolution-refs';
@@ -48,7 +49,7 @@ function generateTypeBlockForInstruction(ix: InstructionNode, definedTypes: Defi
         output += `export type ${refs.argsRef} = {\n`;
         for (const arg of args) {
             const tsType = codamaTypeToTS(arg.type, definedTypes);
-            const isOptional = OPTIONAL_NODE_KINDS.includes(arg.type.kind);
+            const isOptional = OPTIONAL_NODE_KINDS.includes(arg.type.kind) || hasEncodableDefaultValue(arg);
             const sep = isOptional ? '?:' : ':';
             output += `    ${arg.name}${sep} ${tsType};\n`;
         }

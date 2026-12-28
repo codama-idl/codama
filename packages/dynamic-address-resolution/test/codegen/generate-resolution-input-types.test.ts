@@ -1,9 +1,17 @@
 import {
+    booleanTypeNode,
+    booleanValueNode,
     camelCase,
+    definedTypeLinkNode,
+    enumValueNode,
     instructionAccountNode,
     instructionArgumentNode,
     instructionNode,
     instructionRemainingAccountsNode,
+    numberTypeNode,
+    numberValueNode,
+    structFieldValueNode,
+    structValueNode,
 } from 'codama';
 import { describe, expect, test } from 'vitest';
 
@@ -153,6 +161,46 @@ describe('generateResolutionInputTypes', () => {
         ]);
         const output = generateResolutionInputTypes(root);
         expect(output).toContain('maybeValue?: number | null;');
+    });
+
+    test('should mark arguments with a default value with ?', () => {
+        const root = makeRoot([
+            instructionNode({
+                arguments: [
+                    instructionArgumentNode({
+                        defaultValue: booleanValueNode(false),
+                        name: 'idempotent',
+                        type: booleanTypeNode(),
+                    }),
+                    instructionArgumentNode({ name: 'amount', type: numberTypeNode('u32') }),
+                ],
+                name: 'defaultArgs',
+            }),
+        ]);
+        const output = generateResolutionInputTypes(root);
+        expect(output).toContain('idempotent?: boolean;');
+        expect(output).toContain('amount: number;');
+    });
+
+    test('should not mark arguments with an enum default value carrying data with ?', () => {
+        const root = makeRoot([
+            instructionNode({
+                arguments: [
+                    instructionArgumentNode({
+                        defaultValue: enumValueNode(
+                            'action',
+                            'move',
+                            structValueNode([structFieldValueNode('x', numberValueNode(9))]),
+                        ),
+                        name: 'action',
+                        type: definedTypeLinkNode('action'),
+                    }),
+                ],
+                name: 'enumArgs',
+            }),
+        ]);
+        const output = generateResolutionInputTypes(root);
+        expect(output).toMatch(/\baction: /);
     });
 
     test('should emit remaining account arguments in Args type', () => {

@@ -2,6 +2,8 @@ import { address } from '@solana/addresses';
 import type { InstructionNode } from 'codama';
 import {
     argumentValueNode,
+    booleanTypeNode,
+    booleanValueNode,
     definedTypeLinkNode,
     definedTypeNode,
     enumEmptyVariantTypeNode,
@@ -138,5 +140,35 @@ describe('Instruction validation: enum inputs accept the shape the codec decodes
         expect(() => validate({ command: validCommand, seedEnum: { __kind: 'Leg' } })).toThrow(
             /Invalid enum variant "Leg"/,
         );
+    });
+});
+
+describe('Instruction validation: arguments with default values', () => {
+    const ix = instructionNode({
+        arguments: [
+            instructionArgumentNode({
+                defaultValue: booleanValueNode(false),
+                name: 'idempotent',
+                type: booleanTypeNode(),
+            }),
+            instructionArgumentNode({ name: 'amount', type: numberTypeNode('u64') }),
+        ],
+        name: 'removeKey',
+    });
+    const root = makeRoot(ix);
+
+    test('accepts arguments with a default value when omitted', () => {
+        const validate = createArgumentsInputValidator(root, ix);
+        expect(() => validate({ amount: 1 })).not.toThrow();
+    });
+
+    test('still validates arguments with a default value when provided', () => {
+        const validate = createArgumentsInputValidator(root, ix);
+        expect(() => validate({ amount: 1, idempotent: 'yes' })).toThrow('Invalid argument "idempotent"');
+    });
+
+    test('still requires arguments without a default value', () => {
+        const validate = createArgumentsInputValidator(root, ix);
+        expect(() => validate({ idempotent: true })).toThrow('Invalid argument "amount"');
     });
 });

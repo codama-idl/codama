@@ -11,6 +11,7 @@ import { createAccountMeta, createAccountsInputValidator } from './accounts';
 import {
     createArgumentsInputValidator,
     encodeInstructionArguments,
+    fillArgumentDefaultValues,
     resolveArgumentDefaultsFromCustomResolvers,
 } from './arguments';
 import type { EitherSigners, InstructionsBuilderFn } from './shared/types';
@@ -45,10 +46,13 @@ export function createInstructionsBuilder<
         // Ensure required accounts are present and validate provided pubkey addresses.
         validateAccounts(accountsInput);
 
+        // Use the default value of arguments that are not provided, e.g. for PDA seeds and conditions.
+        const argumentsWithDefaults = fillArgumentDefaultValues<TArgs>(ixNode.arguments ?? [], argumentsInput);
+
         // Resolve arguments that depend on custom resolvers.
         const enrichedArgumentsInput = await resolveArgumentDefaultsFromCustomResolvers<TArgs, TAccounts, TResolvers>(
             ixNode,
-            argumentsInput,
+            argumentsWithDefaults,
             accountsInput,
             resolversInput,
         );
