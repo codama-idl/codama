@@ -1,3 +1,5 @@
+import path from 'node:path';
+
 import type { RootNode } from '@codama/nodes';
 import { programNode, rootNode } from '@codama/nodes';
 import { beforeEach, expect, test, vi } from 'vitest';
@@ -58,7 +60,9 @@ test('parses a single before visitor provided as a string', async () => {
 
     const parsed = await getParsedConfig({});
 
-    expect(parsed.before).toEqual([{ args: [], index: 0, item: undefined, path: '/root/my-visitor.js', script: null }]);
+    expect(parsed.before).toEqual([
+        { args: [], index: 0, item: undefined, path: path.resolve('/root/my-visitor.js'), script: null },
+    ]);
 });
 
 test('parses a single before visitor provided as an object', async () => {
@@ -71,6 +75,6 @@ test('parses a single before visitor provided as an object', async () => {
     const parsed = await getParsedConfig({});
 
     expect(parsed.before).toEqual([
-        { args: ['hello', 42], index: 0, item: 'myExport', path: '/root/my-visitor.js', script: null },
+        { args: ['hello', 42], index: 0, item: 'myExport', path: path.resolve('/root/my-visitor.js'), script: null },
     ]);
 });

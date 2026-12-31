@@ -57,6 +57,7 @@ test('it passes the root node returned by a sync before visitor to the scripts',
 
     await runScripts('apple');
 
+    expect(installMissingDependenciesMock).toHaveBeenCalledWith(expect.any(String), []);
     expect(script).toHaveBeenCalledExactlyOnceWith(rootNodeWith('updated'));
 });
 

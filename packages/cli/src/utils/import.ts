@@ -1,4 +1,5 @@
 import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 
 import pico from 'picocolors';
 
@@ -52,9 +53,8 @@ async function importLocalModule<T extends object>(options: ImportModuleItemOpti
         throw new CliError(`Cannot access ${identifier ?? 'module'}.`, items);
     }
 
-    const dotIndex = from.lastIndexOf('.');
-    const extension = dotIndex === -1 ? undefined : from.slice(dotIndex);
-    const modulePromise = extension === '.json' ? import(from, { with: { type: 'json' } }) : import(from);
+    const url = pathToFileURL(from).href;
+    const modulePromise = from.endsWith('.json') ? import(url, { with: { type: 'json' } }) : import(url);
     return await handleImportPromise(modulePromise, options);
 }
 
@@ -66,6 +66,9 @@ async function importExternalUserModule<T extends object>(options: ImportModuleI
     const userPackageJsonPath = resolveRelativePath('package.json');
     const userRequire = createRequire(userPackageJsonPath);
     const userFrom = userRequire.resolve(options.from);
+    if (isLocalModulePath(userFrom)) {
+        return await importLocalModule<T>({ ...options, from: userFrom });
+    }
     return await importExternalModule<T>({ ...options, from: userFrom });
 }
 

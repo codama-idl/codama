@@ -12,7 +12,7 @@ export function resolveConfigPath(childPath: string, configPath: string | null) 
 }
 
 export function isLocalModulePath(modulePath: string) {
-    return modulePath.startsWith('.') || modulePath.startsWith('/');
+    return modulePath.startsWith('.') || path.isAbsolute(modulePath);
 }
 
 export async function readJson<T>(filePath: string): Promise<T> {
