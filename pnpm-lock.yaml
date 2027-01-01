@@ -48,8 +48,8 @@ importers:
         specifier: ^8.5.1
         version: 8.5.1(postcss@8.5.35)(typescript@7.1.2)(yaml@2.9.1)
       turbo:
-        specifier: ^2.11.17
-        version: 2.11.17
+        specifier: ^2.11.18
+        version: 2.11.18
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -2198,33 +2198,33 @@ packages:
       typescript:
         optional: true
 
-  '@turbo/darwin-64@2.11.17':
-    resolution: {integrity: sha512-MpAFeWLH3DSXtT/N47Ix8LceqMuFXiPc9PBkRSu7vcx+0rUcQwzWP0SOfhxeceKxcoyT15H4LTxKb8JCwtrE8Q==}
+  '@turbo/darwin-64@2.11.18':
+    resolution: {integrity: sha512-BiZA5zR5CTvaRsRb0KsIVNKrAyGffCv6x041VPmv3daolZ0sSfndlm6L2Mcp/nvsmum+JxXjog7C77w+6n18Gw==}
     cpu: [x64]
     os: [darwin]
 
-  '@turbo/darwin-arm64@2.11.17':
-    resolution: {integrity: sha512-vlLEfRblrxKhhe+V2GjogzaLK0r1KmHljcnll+ZPtfJ8Ywt9RANhey1i7P6wFgxU30My0MBW2Ud+aYiyXe0Gig==}
+  '@turbo/darwin-arm64@2.11.18':
+    resolution: {integrity: sha512-Q/SFpoQmTu2RCuGUZPcmm/5iH58U/0yypf6/vHfKsDsuremwI4PaQCBxjZVqZ7rLt+U3mEg5PG1HkYuxWDBT7A==}
     cpu: [arm64]
     os: [darwin]
 
-  '@turbo/linux-64@2.11.17':
-    resolution: {integrity: sha512-5mMPoTqd0t/ysG/C8MwVzGtYvEd6D5X7TfUfLho7sgHwVkpo4qZCuK2xvkpA03dr54yVSDS0PDqdiR8eDylEaA==}
+  '@turbo/linux-64@2.11.18':
+    resolution: {integrity: sha512-/YdwQgGjJSLXFGxVPfk74sf1U/lClmDv3xuNIZHDkXFhcZqkYLjTgxvr8zKERRw/cPInoCm5w5Dx7Ec4ap+5lA==}
     cpu: [x64]
     os: [android, linux]
 
-  '@turbo/linux-arm64@2.11.17':
-    resolution: {integrity: sha512-Zn6KWvQHJXdhionK/dshA7AQSdu6x/vwpG2COXWJo6za3b93bHVYJnHilKbGtTuom+X1qMtmyySC2iLnKtW/Lw==}
+  '@turbo/linux-arm64@2.11.18':
+    resolution: {integrity: sha512-c55CKNoKiQ++gsQvO6Dh2MjJ9mCR5DK2bI3QLlkfoiygndlbFYQn0Q6w3cQ8zpqCxcMFPDXKFdYOSHHA4D1ZHg==}
     cpu: [arm64]
     os: [android, linux]
 
-  '@turbo/windows-64@2.11.17':
-    resolution: {integrity: sha512-KMDGd+pWezbzjY8u7ThpDTUdAjMq0joj+SlfjgFCiMTf0vuQgvFE1YEd4vQydeHWYao7MZrvYIf2fJMrkA9IUw==}
+  '@turbo/windows-64@2.11.18':
+    resolution: {integrity: sha512-S+hbYjCEpziPeUnavfa7qejpa9FUBErrk1KIPhH1oTN8v72aCJlPToHGXNpiJhD3zcaPpeGjxIQGBR27R/wcDw==}
     cpu: [x64]
     os: [win32]
 
-  '@turbo/windows-arm64@2.11.17':
-    resolution: {integrity: sha512-5/uqWt1QcGV9uMcIhAwVmr3iN4KiQNV6a16+MgXjl77Qqcg+guwerDfwvWoJ6vqEIz3oY6srD+NLbUWSNcGScQ==}
+  '@turbo/windows-arm64@2.11.18':
+    resolution: {integrity: sha512-p5/EvTfwxpdcD3ot0/cAK7DFFiopUFoUH6QcZm8JqsFuJ6oB1xNTSM84apljK0A2LrdimvjS3SCb7AHGy1R4IA==}
     cpu: [arm64]
     os: [win32]
 
@@ -2572,8 +2572,8 @@ packages:
   eastasianwidth@0.2.0:
     resolution: {integrity: sha512-I88TYZWc9XiYHRQ4/3c5rjjfgkjhLyW2luGIheGERbNQ6OY7yTybanSpDXZa8y7VUP9YmDcYa+eyq4ca7iLqWA==}
 
-  electron-to-chromium@1.5.515:
-    resolution: {integrity: sha512-WF3ablRiaduQgpJUG2CaaZE/mE9KoJJoe7vbcZ8SgxD1eo3iSEANlgo7UOl34qFxhsFjxq+/9AISR3ySEnrdqw==}
+  electron-to-chromium@1.5.518:
+    resolution: {integrity: sha512-cxFDu0L6zmUM+dcVmAk9AbxsRN6rMIoL93bldEG6dgoSWl1SCV/VfZP0eNT49pR0me3F5VsCMak6Ilwd33FlOg==}
 
   emoji-regex@8.0.0:
     resolution: {integrity: sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==}
@@ -2843,8 +2843,8 @@ packages:
     resolution: {integrity: sha512-LA4ZjwlnUblHVgq0oBF3Jl/6h/Nvs5fzBLwdEF4nuxnFdsfajde4WfxtJr3CaiH+F6ewcIB/q4jQ4UzPyid+CQ==}
     hasBin: true
 
-  node-releases@2.0.71:
-    resolution: {integrity: sha512-cStaBkGexA4a3nKGgUOEwSMTmRkRtj6KQGFAPpa/erYWTA72Hkc63mAP1pAC+TA96cdXdGbX5mKDojzdqRR1Kg==}
+  node-releases@2.0.72:
+    resolution: {integrity: sha512-DfKVDIpTT6idibqkOHHrgDpjY30KNm2NDr1i4pTFwDxkhS4C+9ydkx0IAV9WVMYc5kBtCsNTgTc2BXPcdRELDw==}
     engines: {node: '>=18'}
 
   object-assign@4.1.1:
@@ -3118,8 +3118,8 @@ packages:
       typescript:
         optional: true
 
-  turbo@2.11.17:
-    resolution: {integrity: sha512-ISA2d/v3zKaj1OCzV+KX6kAzjU44x0+1p6YrP+NYWzxm7L4CoXwxFAJhzpWEsMmTwOs8bFiV8ms8olpu8QTY0w==}
+  turbo@2.11.18:
+    resolution: {integrity: sha512-5TQbihhOQGZQDBHqXR082w27+IwgoNSnC2Xg0+FMIS7vIoMVbLSbw1idmBh4jyquCXh1c027yBfUNwNsEocBVA==}
     hasBin: true
 
   typescript@7.1.2:
@@ -4926,22 +4926,22 @@ snapshots:
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@turbo/darwin-64@2.11.17':
+  '@turbo/darwin-64@2.11.18':
     optional: true
 
-  '@turbo/darwin-arm64@2.11.17':
+  '@turbo/darwin-arm64@2.11.18':
     optional: true
 
-  '@turbo/linux-64@2.11.17':
+  '@turbo/linux-64@2.11.18':
     optional: true
 
-  '@turbo/linux-arm64@2.11.17':
+  '@turbo/linux-arm64@2.11.18':
     optional: true
 
-  '@turbo/windows-64@2.11.17':
+  '@turbo/windows-64@2.11.18':
     optional: true
 
-  '@turbo/windows-arm64@2.11.17':
+  '@turbo/windows-arm64@2.11.18':
     optional: true
 
   '@types/chai@5.2.3':
@@ -5096,8 +5096,8 @@ snapshots:
   browserslist@4.25.4:
     dependencies:
       caniuse-lite: 1.0.30001835
-      electron-to-chromium: 1.5.515
-      node-releases: 2.0.71
+      electron-to-chromium: 1.5.518
+      node-releases: 2.0.72
       update-browserslist-db: 1.4.1(browserslist@4.25.4)
 
   buffer-image-size@0.6.4:
@@ -5194,7 +5194,7 @@ snapshots:
 
   eastasianwidth@0.2.0: {}
 
-  electron-to-chromium@1.5.515: {}
+  electron-to-chromium@1.5.518: {}
 
   emoji-regex@8.0.0: {}
 
@@ -5511,7 +5511,7 @@ snapshots:
   node-gyp-build@4.8.4:
     optional: true
 
-  node-releases@2.0.71: {}
+  node-releases@2.0.72: {}
 
   object-assign@4.1.1: {}
 
@@ -5824,14 +5824,14 @@ snapshots:
       - tsx
       - yaml
 
-  turbo@2.11.17:
+  turbo@2.11.18:
     optionalDependencies:
-      '@turbo/darwin-64': 2.11.17
-      '@turbo/darwin-arm64': 2.11.17
-      '@turbo/linux-64': 2.11.17
-      '@turbo/linux-arm64': 2.11.17
-      '@turbo/windows-64': 2.11.17
-      '@turbo/windows-arm64': 2.11.17
+      '@turbo/darwin-64': 2.11.18
+      '@turbo/darwin-arm64': 2.11.18
+      '@turbo/linux-64': 2.11.18
+      '@turbo/linux-arm64': 2.11.18
+      '@turbo/windows-64': 2.11.18
+      '@turbo/windows-arm64': 2.11.18
 
   typescript@7.1.2:
     optionalDependencies:
